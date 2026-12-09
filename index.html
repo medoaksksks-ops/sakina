@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<!-- سكينة v4.1 -->
+<!-- سكينة v4.2 -->
 <head>
 <meta charset="utf-8">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
-<meta name="version" content="4.1">
+<meta name="version" content="4.2">
 <title>سكينة - أذكار ومواقيت وتلاوات</title>
 <meta name="claude:search" content="موقع إسلامي هادئ باسم سكينة يضم أذكار الصباح والمساء خطوة بخطوة بعدادات وأصوات إنجاز، مواقيت الصلاة مع العد التنازلي، التاريخ الهجري، وأدعية حسب الحالة مثل الطالب والمريض والحزين والفرحان والمتوتر. تصميم فاخر بالأخضر والذهبي وزخارف هندسية. شبيه بتطبيقات الأذكار.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -365,6 +365,12 @@ button.key.cur,button.key:active{transform:translateY(4px);box-shadow:0 1px 0 #7
 .fc svg{width:26px;height:26px}
 body.fsm{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.fglow,.fsa.in{animation:none}}
+/* v4.2 */
+.rstrip{position:sticky;top:6px;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:8px;margin:6px 0 12px;border-radius:99px;background:color-mix(in srgb,var(--surf) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:var(--shadow);scrollbar-width:none}
+.rstrip::-webkit-scrollbar{display:none}
+.sc{flex:none;display:flex;align-items:center;gap:7px;padding:3px 12px 3px 4px;border-radius:99px;border:2px solid transparent;background:transparent;font-weight:700;font-size:.82rem;transition:.25s}
+.sc .pic{width:36px;height:36px;border-radius:50%;font-size:1rem}.sc .pic svg{width:20px;height:20px}
+.sc.cur{background:var(--em);color:var(--onem)}
 </style>
 </head>
 <body>
@@ -380,10 +386,10 @@ body.fsm{overflow:hidden}
 <svg class="sky" viewBox="0 0 390 78" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 78V56h34V28l6-14 6 14v28h46a46 46 0 0 1 92 0h46V36l5-12 5 12v18h40a34 34 0 0 1 68 0h42v24z" fill="var(--bg)"/></svg>
 </header>
 <main id="view"></main>
-<p class="note">التاريخ الهجري بتقويم أم القرى. المواقيت محسوبة على جهازك وقد تختلف دقيقة عن مسجدك.<br><b>سكينة — الإصدار v4.1</b></p>
+<p class="note">التاريخ الهجري بتقويم أم القرى. المواقيت محسوبة على جهازك وقد تختلف دقيقة عن مسجدك.<br><b>سكينة — الإصدار v4.2</b></p>
 </div>
 <div id="mini"><b id="mn"></b><button id="mpp" aria-label="تشغيل أو إيقاف"></button></div>
-<div id="fso" hidden role="dialog" aria-label="وضع التلاوة والسكينة"><div class="fglow"></div><div class="fbar"><button id="fsx" aria-label="إغلاق">✕</button><span>سكينة · v4.1</span><button id="fsz" aria-label="حجم الخط">أ+</button><button id="fsf" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+<div id="fso" hidden role="dialog" aria-label="وضع التلاوة والسكينة"><div class="fglow"></div><div class="fbar"><button id="fsx" aria-label="إغلاق">✕</button><span>سكينة · v4.2</span><button id="fsz" aria-label="حجم الخط">أ+</button><button id="fsf" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 <div class="fmid"><div class="fsa" id="fsa"></div></div><div class="fft"><b id="fss"></b><small id="fsr"></small><div class="fc"><button id="fpv" aria-label="السابق"></button><button id="fpp" class="big" aria-label="تشغيل"></button><button id="fnx" aria-label="التالي"></button></div></div></div>
 <nav id="nav" aria-label="الأقسام"></nav>
 <div id="adhan" role="dialog" aria-modal="true" aria-label="موعد الأذان">
@@ -632,7 +638,7 @@ if(m==='sur')x=fix(r,x||q.s);else if(m==='trk')x=Math.max(0,Math.min(v.t.length-
 const same=loaded&&q.r===r&&q.v===ver(r)&&(m==='sur'?q.s===x:m==='trk'?q.k===x:true);
 if(same&&!force){au.paused?playNow():au.pause();return}
 const keepAy=loaded&&q.m==='sur'&&q.s===x&&q.r===r&&q.v===ver(r);
-q.m=m;q.r=r;q.v=ver(r);loaded=true;pendSeek=0;
+q.m=m;q.r=r;q.v=ver(r);loaded=true;pendSeek=0;pendRatio=0;
 if(m==='sur'){q.s=x;store.set('sur',x);const urls=v.file?[v.file]:v.s.map(b=>b+pad(x)+'.mp3');
 begin(urls,q.v?null:async()=>(await apiSur(RECS[r])).map(b=>b+pad(x)+'.mp3'));ayLoad(x,keepAy)}
 else if(m==='trk'){q.k=x;ay.tok++;const t=v.t[x],u=trackUrl(t);begin(u?[u]:[],t.item?async()=>{await meta(t.item);return[trackUrl(t)]}:null);ayBuild()}
@@ -652,7 +658,7 @@ function resume(){const l=lastInfo();if(!l)return;vers[l.id]=l.v;store.set('vers
 function seekReset(){gx('#seek',e=>{e.value=0;e.style.setProperty('--p','0%')});gx('#tc',e=>e.textContent='٠:٠٠');gx('#td',e=>e.textContent='٠:٠٠')}
 function seekUI(){const d=au.duration,c=au.currentTime;if(!isFinite(d)||!d)return;gx('#seek',e=>{if(!e.matches(':active')){e.value=Math.round(c/d*1000);e.style.setProperty('--p',c/d*100+'%')}});gx('#tc',e=>e.textContent=fT(c));gx('#td',e=>e.textContent=fT(d))}
 au.ontimeupdate=()=>{seekUI();ayTick();if(Math.abs(au.currentTime-lastSave)>5&&au.currentTime>3){lastSave=au.currentTime;saveLast(au.currentTime)}};
-au.onloadedmetadata=()=>{if(pendSeek&&isFinite(au.duration)&&pendSeek<au.duration-5)au.currentTime=pendSeek;pendSeek=0;au.playbackRate=q.m==='live'?1:rate;seekUI();ayTick()};
+au.onloadedmetadata=()=>{if(pendSeek&&isFinite(au.duration)&&pendSeek<au.duration-5)au.currentTime=pendSeek;pendSeek=0;if(pendRatio&&isFinite(au.duration)){au.currentTime=pendRatio*au.duration;pendRatio=0}au.playbackRate=q.m==='live'?1:rate;seekUI();ayTick()};
 au.ondurationchange=()=>{seekUI();ayTick()};au.onseeked=()=>ayTick();
 au.onplaying=()=>{rs=q.m==='live'?'يعمل الآن على الهواء':'يعمل الآن';rui()};au.onwaiting=()=>{rs='جارٍ التحميل…';rui()};au.onpause=()=>{if(!au.ended&&rs.startsWith('يعمل'))rs='متوقف مؤقتًا';rui()};
 au.onended=()=>{if(q.m==='live')return;if(rep1){au.currentTime=0;playNow()}else step(1)};
@@ -697,7 +703,7 @@ function rui(){const on=loaded&&!au.paused,live=loaded&&q.m==='live',[t,a]=title
 gx('#lamp',e=>e.classList.toggle('on',on));
 gx('#needle',e=>{const i=P.indexOf(shown);e.style.left=(i<0?98:POS(i))+'%'});gx('#kt',e=>e.style.transform='rotate('+(shown*37-120)+'deg)');
 gx('#screen',e=>{if(e.dataset.i!==String(shown)){e.dataset.i=shown;e.innerHTML=pic(shown)}});
-document.querySelectorAll('[data-st]').forEach(e=>e.classList.toggle('cur',+e.dataset.st===shown));volUI();
+document.querySelectorAll('[data-st]').forEach(e=>e.classList.toggle('cur',+e.dataset.st===shown));volUI();document.querySelectorAll('[data-sw]').forEach(e=>e.classList.toggle('cur',+e.dataset.sw===shown));gx('#rstrip',st=>{const c=st.querySelector('.cur');if(c&&st.dataset.i!==String(shown)){st.dataset.i=shown;const a=c.getBoundingClientRect(),b=st.getBoundingClientRect();st.scrollLeft+=a.left-b.left-(b.width-a.width)/2}});
 gx('#rn',e=>e.textContent=t);gx('#ra',e=>e.textContent=a?a+(rs?' · '+rs:''):'');gx('#pp',e=>e.innerHTML=(on?IC.pause:IC.play)+'<span>'+(on?'إيقاف':'تشغيل')+'</span>');
 gx('#rseek',e=>e.style.visibility=live?'hidden':'visible');['#pv','#nx','#rep','#spd'].forEach(s=>gx(s,e=>e.disabled=live));gx('#rep',e=>e.classList.toggle('cur',rep1&&!live));
 document.querySelectorAll('[data-x]').forEach(e=>{const c=loaded&&q.r===sel&&q.v===ver(sel)&&+e.dataset.x===(q.m==='sur'?q.s:q.k);e.classList.toggle('cur',c);const m=e.querySelector('em');if(m)m.innerHTML=c&&on?IC.pause:IC.play});
@@ -715,6 +721,13 @@ if(all.length<=40)return`<div class="sgrid">${all.map(scard).join('')}</div>`;
 return`<input class="search" id="sq" type="search" placeholder="ابحث باسم السورة أو رقمها…" autocomplete="off"><div class="sgrid" id="found"></div>
 <div id="sacc">${acc('s0','الأكثر طلبًا',FAMOUS.length,`<div class="sgrid">${FAMOUS.map(scard).join('')}</div>`,I('star'))}${SGR.map(([t,a,b],k)=>{const l=all.filter(s=>s>=a&&s<=b);return acc('s'+(k+1),t,l.length,`<div class="sgrid">${l.map(scard).join('')}</div>`,I('book'))}).join('')}</div>`}
 const picksRow=()=>`<div class="picks">${PICKS.map(([id,v,s,d],i)=>{const r=idx(id);return`<button class="pk" data-pick="${i}" style="${cv(RECS[r].c)};--i:${i}">${pic(r)}<b>سورة ${SURAHS[s-1]}</b><span>${RECS[r].n}</span><small>${d}</small><u class="mw"><s></s><s></s><s></s><s></s><s></s></u></button>`}).join('')}</div>`;
+let pendRatio=0;
+const stripHtml=()=>`<div class="rstrip" id="rstrip" aria-label="تغيير القارئ">${RECS.map((r,i)=>`<button class="sc" data-sw="${i}">${pic(i)}<span>${r.sh}</span></button>`).join('')}</div>`;
+function switchTo(i,goPage){const was=loaded&&q.m==='sur',ratio=was&&isFinite(au.duration)&&au.duration?au.currentTime/au.duration:0,pl=loaded&&!au.paused;select(i);
+const m=kind(VR(i));
+if(was&&m==='sur'){start(i,q.s,true);pendRatio=ratio;if(!pl)au.pause()}
+else if(loaded||goPage==='play'){start(i,m==='trk'?0:(store.get('sur',q.s)||1),true)}
+if(goPage===true){rpage=true;go('radio');window.scrollTo({top:0})}else redraw()}
 let rpage=false,rtab=store.get('rtab','old');
 const TABS=GROUPS.map(([g,t])=>[g,t]);
 const rcard2=i=>{const r=RECS[i],n=r.v.filter(x=>!x.live).length;return`<button class="rc${i===sel?' on':''}" data-rec="${i}" data-n="${nz(r.n)}" data-g="${r.g}"${r.g!==rtab?' style="display:none"':''}>${pic(i)}<b>${r.n}</b><small>${r.g==='more'?(r.id==='quran-radio'?'بث مباشر':'ابتهالات'):AD(n)+' تلاوة'}</small>${favs.includes(r.id)?'<span class="hrt">♥</span>':''}</button>`};
@@ -728,7 +741,7 @@ function reciterPage(r,v,m,content,note){return`<div id="rtop"></div><button cla
 function radioView(){const P=presets(),r=RECS[sel],v=VR(sel),m=kind(v);
 let content=m==='sur'?surahsHtml():m==='trk'?`<div class="list two">${v.t.map((t,i)=>`<button class="item" data-x="${i}"><i>${AD(i+1)}</i><span>${t.n}${t.d?`<small>المدة ${fT(t.d)}</small>`:''}</span><em>${IC.play}</em></button>`).join('')}</div>`:'';
 const note=m==='trk'?'التسجيلات من Internet Archive.':m==='sur'&&ver(sel)?'تتبّع الآيات في هذه التلاوة تقريبي.':'';
-return head('live','orange','الراديو','اختار القارئ، وبعدين التلاوة، وبعدين السورة.')+
+return head('live','orange','الراديو','اضغط على أي قارئ أثناء التلاوة وتكمل نفس السورة من نفس المكان.')+stripHtml()+
 `<div class="rgrid"><div class="rside"><div class="radio"><div class="rtop"><span class="lamp" id="lamp"></span><span class="rbrand">سكينة FM</span><span>موجة FM</span></div>
 <div class="dialwin"><div class="nums"><span>٨٨</span><span>٩٢</span><span>٩٦</span><span>١٠٠</span><span>١٠٤</span><span>١٠٨</span></div><div class="ticks"></div><div class="marks">${P.map((i,k)=>`<span style="left:${POS(k)}%">${RECS[i].sh}</span>`).join('')}</div><div class="needle" id="needle"></div></div>
 <div class="mid"><div class="kw"><div class="knob" id="kt" role="button" tabindex="0" aria-label="المحطة التالية"></div>الضبط</div><div class="screen" id="screen"></div><div class="kw"><div class="knob" id="kv" tabindex="0" role="slider" aria-label="مستوى الصوت" aria-valuemin="0" aria-valuemax="100"></div>الصوت${volFixed?'':'<div class="vr"><button class="vb" id="vm" aria-label="خفض الصوت">−</button><b id="vo"></b><button class="vb" id="vp" aria-label="رفع الصوت">+</button></div>'}</div></div>
@@ -747,11 +760,12 @@ function radioClick(t){let b;
 if(b=t.closest('[data-pick]')){const[id,v,s]=PICKS[+b.dataset.pick];select(idx(id));vers[id]=v;store.set('vers2',vers);start(sel,s,true);rpage=true;go('radio');window.scrollTo({top:0,behavior:'smooth'});return true}
 if(t.closest('#resume')){resume();go('radio');return true}
 if(b=t.closest('[data-tab]')){rtab=b.dataset.tab;store.set('rtab',rtab);redraw();return true}
-if(b=t.closest('[data-rec]')){select(+b.dataset.rec);rpage=true;go('radio');window.scrollTo({top:0});return true}
+if(b=t.closest('[data-sw]')){switchTo(+b.dataset.sw,'play');return true}
+if(b=t.closest('[data-rec]')){switchTo(+b.dataset.rec,true);return true}
 if(t.closest('#rback')){rpage=false;go('radio');window.scrollTo({top:0});return true}
 if(t.closest('#phx')){delete PH[RECS[sel].id];store.set('photos',PH);redraw();return true}
 if(t.closest('#fsr1')){fsOpen();return true}
-if(b=t.closest('[data-ver]')){vers[RECS[sel].id]=+b.dataset.ver;store.set('vers2',vers);warm(sel);if(kind(VR(sel))==='live')start(sel,0,true);redraw();return true}
+if(b=t.closest('[data-ver]')){const was=loaded&&q.m==='sur'&&q.r===sel,ratio=was&&isFinite(au.duration)&&au.duration?au.currentTime/au.duration:0,pl=!au.paused,cs=q.s;vers[RECS[sel].id]=+b.dataset.ver;store.set('vers2',vers);warm(sel);const k=kind(VR(sel));if(k==='live')start(sel,0,true);else if(was&&k==='sur'){start(sel,cs,true);pendRatio=ratio;if(!pl)au.pause()}redraw();return true}
 if(b=t.closest('[data-st]')){const i=+b.dataset.st;select(i);if(!loaded||q.r!==i)start(i,kind(VR(i))==='trk'?0:q.s,true);else if(au.paused)playNow();redraw();return true}
 if(t.closest('#kt')){const P=presets(),i=P[(P.indexOf(loaded?q.r:sel)+1)%P.length];select(i);start(i,kind(VR(i))==='trk'?0:q.s,true);redraw();return true}
 if(b=t.closest('[data-x]')){start(sel,+b.dataset.x);return true}
