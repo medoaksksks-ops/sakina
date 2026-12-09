@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<!-- سكينة v4.2 -->
+<!-- سكينة v4.3 -->
 <head>
 <meta charset="utf-8">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
-<meta name="version" content="4.2">
+<meta name="version" content="4.3">
 <title>سكينة - أذكار ومواقيت وتلاوات</title>
 <meta name="claude:search" content="موقع إسلامي هادئ باسم سكينة يضم أذكار الصباح والمساء خطوة بخطوة بعدادات وأصوات إنجاز، مواقيت الصلاة مع العد التنازلي، التاريخ الهجري، وأدعية حسب الحالة مثل الطالب والمريض والحزين والفرحان والمتوتر. تصميم فاخر بالأخضر والذهبي وزخارف هندسية. شبيه بتطبيقات الأذكار.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -371,6 +371,7 @@ body.fsm{overflow:hidden}
 .sc{flex:none;display:flex;align-items:center;gap:7px;padding:3px 12px 3px 4px;border-radius:99px;border:2px solid transparent;background:transparent;font-weight:700;font-size:.82rem;transition:.25s}
 .sc .pic{width:36px;height:36px;border-radius:50%;font-size:1rem}.sc .pic svg{width:20px;height:20px}
 .sc.cur{background:var(--em);color:var(--onem)}
+.yt{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;box-shadow:var(--shadow)}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
 </head>
 <body>
@@ -386,10 +387,10 @@ body.fsm{overflow:hidden}
 <svg class="sky" viewBox="0 0 390 78" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 78V56h34V28l6-14 6 14v28h46a46 46 0 0 1 92 0h46V36l5-12 5 12v18h40a34 34 0 0 1 68 0h42v24z" fill="var(--bg)"/></svg>
 </header>
 <main id="view"></main>
-<p class="note">التاريخ الهجري بتقويم أم القرى. المواقيت محسوبة على جهازك وقد تختلف دقيقة عن مسجدك.<br><b>سكينة — الإصدار v4.2</b></p>
+<p class="note">التاريخ الهجري بتقويم أم القرى. المواقيت محسوبة على جهازك وقد تختلف دقيقة عن مسجدك.<br><b>سكينة — الإصدار v4.3</b></p>
 </div>
 <div id="mini"><b id="mn"></b><button id="mpp" aria-label="تشغيل أو إيقاف"></button></div>
-<div id="fso" hidden role="dialog" aria-label="وضع التلاوة والسكينة"><div class="fglow"></div><div class="fbar"><button id="fsx" aria-label="إغلاق">✕</button><span>سكينة · v4.2</span><button id="fsz" aria-label="حجم الخط">أ+</button><button id="fsf" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+<div id="fso" hidden role="dialog" aria-label="وضع التلاوة والسكينة"><div class="fglow"></div><div class="fbar"><button id="fsx" aria-label="إغلاق">✕</button><span>سكينة · v4.3</span><button id="fsz" aria-label="حجم الخط">أ+</button><button id="fsf" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 <div class="fmid"><div class="fsa" id="fsa"></div></div><div class="fft"><b id="fss"></b><small id="fsr"></small><div class="fc"><button id="fpv" aria-label="السابق"></button><button id="fpp" class="big" aria-label="تشغيل"></button><button id="fnx" aria-label="التالي"></button></div></div></div>
 <nav id="nav" aria-label="الأقسام"></nav>
 <div id="adhan" role="dialog" aria-modal="true" aria-label="موعد الأذان">
@@ -591,7 +592,7 @@ R('shaaisha','أبو العينين شعيشع','شعيشع','old','ع','orange'
 R('tablawi','محمد محمود الطبلاوي','الطبلاوي','egy','ط','green',[MR('muhammad-tablawi'),MJ('muhammad-tablawi')],{q:/الطبلاوي/}),
 R('naina','أحمد نعينع','نعينع','egy','ن','teal',[MR('ahmad-naina')],{q:/نعينع/}),
 R('jibreel','محمد جبريل','جبريل','egy','ج','blue',[MR('muhammad-jibreel')],{q:/محمد جبريل/}),
-R('ayyub','محمد أيوب','أيوب','haram','أ','gold',[MR('muhammad-ayyub'),V1('تلاوة مميزة',C3+'muhammad-ayyub/r2/'),V1('المسجد النبوي ١٤١٠ هـ',AR+'alfirdwsiy1433_gmail_002_201SDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD712/'),{n:'طه من عام ١٤٠٤ هـ',list:[20],file:AR+'00048-1404/'+encodeURIComponent('00048 محمد ايوب سورة طه من عام 1404 - الشيخ محمد أيوب.mp3')},{n:'المسجد النبوي وقباء',t:[dl(AY,'1410Hud.mp3','هود، تهجد المسجد النبوي ١٤١٠',1256),dl(AY,'1410Nes.mp3','النساء، المسجد النبوي ١٤١٠',485),dl(AY,'13-53-1410ti.mp3','إبراهيم، تهجد النبوي ١٤١٠',516),dl(AY,'Taraweeh1410M.ayuob33Al-ahzab.mp3','الأحزاب، تراويح ١٤١٠',1229),dl(AY,'Taraweeh1410M.ayuob41Fussilat.mp3','فصلت، تراويح ١٤١٠',779),dl(AY,'1412Qasas.mp3','القصص، تراويح النبوي ١٤١٢',539),dl(AY,'1412An.mp3','العنكبوت، تراويح النبوي ١٤١٢',642),dl(AY,'1412Hejer.mp3','الحجر، تراويح النبوي ١٤١٢',562),dl(AY,'1416-qeyamah.mp3','القيامة، تراويح قباء ١٤١٦',231),dl(AY,'1418-N.mp3','النساء، تهجد قباء ١٤١٨',853),dl(AY,'741221426N.mp3','النساء، تهجد قباء ١٤٢٦',674),dl(AY,'Kk.mp3','تلاوة أمام الملك سلمان',144)]},{n:'مقامات وتلاوات نادرة',t:[dl(AY,'Ya.mp3','يس، مقام السيكا والحجازي',804),dl(AY,'Rr.mp3','الرحمن، مقام السيكا',504),dl(AY,'T-.mp3','الإنسان، الصبا والنهاوند',340),dl(AY,'Na.mp3','النبأ، أول تلاوة بمقام الكرد',282),dl(AY,'Ib.mp3','آخر إبراهيم، جهاركاه',425),dl(AY,'S-.mp3','أواخر ق، حجازي',180),dl(AY,'A.mp3','سورة ق',574),dl(AY,'E.mp3','الأعراف',1399),dl(AY,'Fuselat.mp3','فصلت',653),dl(AY,'Emran.mp3','آل عمران',319),dl(AY,'Molk.mp3','الملك',282),dl(AY,'Moddather.mp3','المدثر',337),dl(AY,'Broj.mp3','البروج',126),dl(AY,'Nazeaat.mp3','النازعات',213),dl(AY,'Tak.mp3','التكوير',122),dl(AY,'Talaq.mp3','الطلاق',304)]},{n:'التراويح بصدى المسجد',list:Array.from({length:98},(_,i)=>i+1),s:[AR+'192--kb------by---traweeh--mushaf----by----mohammad----ayyob--by--sada---soot_12/']},{n:'أجمل التلاوات',list:Array.from({length:60},(_,i)=>i+1),s:[AR+'mohamed-ayoub-mp3/']}],{q:/محمد [أا]يوب/}),
+R('ayyub','محمد أيوب','أيوب','haram','أ','gold',[MR('muhammad-ayyub'),V1('تلاوة مميزة',C3+'muhammad-ayyub/r2/'),V1('المسجد النبوي ١٤١٠ هـ',AR+'alfirdwsiy1433_gmail_002_201SDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD712/'),{n:'طه من عام ١٤٠٤ هـ',list:[20],file:AR+'00048-1404/'+encodeURIComponent('00048 محمد ايوب سورة طه من عام 1404 - الشيخ محمد أيوب.mp3')},{n:'المسجد النبوي وقباء',t:[dl(AY,'1410Hud.mp3','هود، تهجد المسجد النبوي ١٤١٠',1256),dl(AY,'1410Nes.mp3','النساء، المسجد النبوي ١٤١٠',485),dl(AY,'13-53-1410ti.mp3','إبراهيم، تهجد النبوي ١٤١٠',516),dl(AY,'Taraweeh1410M.ayuob33Al-ahzab.mp3','الأحزاب، تراويح ١٤١٠',1229),dl(AY,'Taraweeh1410M.ayuob41Fussilat.mp3','فصلت، تراويح ١٤١٠',779),dl(AY,'1412Qasas.mp3','القصص، تراويح النبوي ١٤١٢',539),dl(AY,'1412An.mp3','العنكبوت، تراويح النبوي ١٤١٢',642),dl(AY,'1412Hejer.mp3','الحجر، تراويح النبوي ١٤١٢',562),dl(AY,'1416-qeyamah.mp3','القيامة، تراويح قباء ١٤١٦',231),dl(AY,'1418-N.mp3','النساء، تهجد قباء ١٤١٨',853),dl(AY,'741221426N.mp3','النساء، تهجد قباء ١٤٢٦',674),dl(AY,'Kk.mp3','تلاوة أمام الملك سلمان',144)]},{n:'مقامات وتلاوات نادرة',t:[dl(AY,'Ya.mp3','يس، مقام السيكا والحجازي',804),dl(AY,'Rr.mp3','الرحمن، مقام السيكا',504),dl(AY,'T-.mp3','الإنسان، الصبا والنهاوند',340),dl(AY,'Na.mp3','النبأ، أول تلاوة بمقام الكرد',282),dl(AY,'Ib.mp3','آخر إبراهيم، جهاركاه',425),dl(AY,'S-.mp3','أواخر ق، حجازي',180),dl(AY,'A.mp3','سورة ق',574),dl(AY,'E.mp3','الأعراف',1399),dl(AY,'Fuselat.mp3','فصلت',653),dl(AY,'Emran.mp3','آل عمران',319),dl(AY,'Molk.mp3','الملك',282),dl(AY,'Moddather.mp3','المدثر',337),dl(AY,'Broj.mp3','البروج',126),dl(AY,'Nazeaat.mp3','النازعات',213),dl(AY,'Tak.mp3','التكوير',122),dl(AY,'Talaq.mp3','الطلاق',304)]},{n:'التراويح بصدى المسجد',list:Array.from({length:98},(_,i)=>i+1),s:[AR+'192--kb------by---traweeh--mushaf----by----mohammad----ayyob--by--sada---soot_12/']},{n:'أجمل التلاوات',list:Array.from({length:60},(_,i)=>i+1),s:[AR+'mohamed-ayoub-mp3/']},{n:'طه كاملة ١٤١٤ هـ (نادرة)',yt:'K8w3XN-g4LM'}],{q:/محمد [أا]يوب/}),
 R('dosari','ياسر الدوسري','الدوسري','haram','ي','night',[MR('yasser-dosari'),{n:'تراويح رمضان ١٤٣٥ هـ',t:[dl(DQ,'0314351-74.mp3','البقرة ١–٧٤، الليلة الأولى',2201),dl(DQ,'3641435219-281.mp3','البقرة ٢١٩–٢٨١، الليلة الرابعة',2191),dl(DQ,'3871435.mp3','آل عمران، الليلة السابعة',2724),dl(DQ,'398143571-.mp3','النساء من ٧١، الليلة الثامنة',2963),dl(DQ,'04914351-81.mp3','المائدة، الليلة التاسعة',2729),dl(DQ,'091014358273.mp3','المائدة ٨٢ – الأنعام ٧٣',2722),dl(DQ,'1011143574-30.mp3','الأنعام ٧٤ – الأعراف ٣٠',3060),dl(DQ,'4012143531-171.mp3','الأعراف ٣١–١٧١',3479),dl(DQ,'11131435172-22.mp3','الأعراف ١٧٢ – التوبة ٢٢',2923),dl(DQ,'281435.mp3','سورة البقرة كاملة',7964)]},{n:'مقاطع من التراويح والتهجد',t:[dl(DC,'003_102-108.mp3','آل عمران ١٠٢–١٠٨',240),dl(DC,'006_91-104.mp3','الأنعام ٩١–١٠٤',509),dl(DC,'012_80-87.mp3','يوسف ٨٠–٨٧',258),dl(DC,'013_16-30.mp3','الرعد ١٦–٣٠',533),dl(DC,'017_9-24.mp3','الإسراء ٩–٢٤',396),dl(DC,'021_25-47.mp3','الأنبياء ٢٥–٤٧',385),dl(DC,'023_84-118.mp3','المؤمنون ٨٤–١١٨',482),dl(DC,'025_61-77.mp3','الفرقان ٦١–٧٧',276),dl(DC,'031_20-34.mp3','لقمان ٢٠–٣٤',390),dl(DC,'036_36-70.mp3','يس ٣٦–٧٠',515),dl(DC,'076_23-31.mp3','الإنسان ٢٣–٣١',148),dl(DC,'089_21-30.mp3','الفجر ٢١–٣٠',163)]}],{q:/ياسر الدوسري/}),
 R('jaber','علي جابر','جابر','haram','ج','orange',[MR('ali-jaber')],{q:/^(الشيخ )?علي جابر/,live:'ali_jaber'}),
 R('naqshbandi','سيد النقشبندي','النقشبندي','more','ن','night',[{n:'ابتهالات',t:NAQ}],{}),
@@ -601,12 +602,12 @@ const GROUPS=[['old','عمالقة التلاوة'],['egy','قرّاء مصري�
 const idx=id=>RECS.findIndex(r=>r.id===id);
 let vers=store.get('vers2',{}),favs=store.get('favs',[]);
 const ver=r=>RECS[r].v[vers[RECS[r].id]]?+vers[RECS[r].id]:0,VR=r=>RECS[r].v[ver(r)];
-const kind=v=>v.live?'live':v.t?'trk':'sur';
+const kind=v=>v.live?'live':v.t?'trk':v.yt?'yt':'sur';
 const has=(r,s)=>!VR(r).list||VR(r).list.includes(s);
 const fix=(r,s)=>has(r,s)?s:VR(r).list.find(x=>x>s)||VR(r).list[0];
 const presets=()=>[...new Set([...favs,'minshawi','ayyub','husary','banna','naqshbandi','quran-radio'])].map(idx).filter(i=>i>=0).slice(0,6);
 /* [القارئ، رقم التلاوة، السورة، الوصف] */
-const PICKS=[['ayyub',3,20,'تراويح ١٤٠٤ هـ'],['ayyub',2,20,'المسجد النبوي ١٤١٠ هـ'],['husary',0,19,'المرتل'],['abdulbasit',1,12,'المجوّد'],['minshawi',1,19,'المجوّد'],['refaat',0,18,'تسجيل نادر'],['dosari',0,25,'المرتل'],['mustafa',1,55,'المجوّد']];
+const PICKS=[['ayyub',8,20,'طه كاملة ١٤١٤ هـ'],['ayyub',3,20,'تراويح ١٤٠٤ هـ'],['ayyub',2,20,'المسجد النبوي ١٤١٠ هـ'],['husary',0,19,'المرتل'],['abdulbasit',1,12,'المجوّد'],['minshawi',1,19,'المجوّد'],['refaat',0,18,'تسجيل نادر'],['dosari',0,25,'المرتل'],['mustafa',1,55,'المجوّد']];
 const au=new Audio();au.preload='none';
 let rs='',loaded=false,rep1=false,cand=[],ci=0,tried=false,resolver=null,gen=0,pendSeek=0,rate=+store.get('rate',1)||1,sleepAt=0;
 let sel=Math.max(0,idx(store.get('sel','minshawi')));
@@ -633,7 +634,7 @@ async function fallback(g){if(tried||!resolver)return fail();tried=true;rs='جا
 try{const l=(await resolver()).filter(u=>u&&!cand.includes(u));if(g!==gen)return;if(!l.length)return fail();ci=cand.length;cand=cand.concat(l);load(cand[ci])}catch(e){if(g===gen)fail()}}
 au.onerror=()=>{if(!loaded||!au.getAttribute('src'))return;if(ci<cand.length-1)load(cand[++ci]);else fallback(gen)};
 /* تشغيل: x = رقم السورة أو رقم المقطع */
-function start(r,x,force){const v=VR(r),m=kind(v);
+function start(r,x,force){const v=VR(r),m=kind(v);if(m==='yt'){au.pause();return}
 if(m==='sur')x=fix(r,x||q.s);else if(m==='trk')x=Math.max(0,Math.min(v.t.length-1,x||0));else x=0;
 const same=loaded&&q.r===r&&q.v===ver(r)&&(m==='sur'?q.s===x:m==='trk'?q.k===x:true);
 if(same&&!force){au.paused?playNow():au.pause();return}
@@ -736,10 +737,10 @@ function gallery(){return`<div class="step"><i>${I('mic')}</i>اختر القا�
 <div class="rcs" id="rgal">${RECS.map((x,i)=>i).map(rcard2).join('')}</div><p class="empty" id="rnone" style="display:none">لا يوجد قارئ بهذا الاسم</p>`}
 function reciterPage(r,v,m,content,note){return`<div id="rtop"></div><button class="back" id="rback">${I('book')}<span>كل القرّاء</span></button>
 <div class="now big" id="now" style="${cv(r.c)}">${pic(sel)}<div><small>${(GROUPS.find(g=>g[0]===r.g)||[])[1]||''}</small><b>${r.n}</b><label class="addph">أضف صورة<input type="file" accept="image/*" id="phin" hidden></label>${PH[r.id]?'<button class="addph" id="phx">إزالة الصورة</button>':''}</div><button class="fav${favs.includes(r.id)?' on':''}" id="fav" aria-pressed="${favs.includes(r.id)}" aria-label="إضافة للمفضلة">♥</button></div>
-<div class="step"><i>١</i>التلاوة <small class="cnt">${AD(r.v.length)}</small></div><div class="vcs">${r.v.map((x,k)=>`<button class="vc${k===ver(sel)?' on':''}" data-ver="${k}">${I(x.live?'live':x.t?'wave':'book')}<b>${x.n}</b><small>${x.live?'مباشر':x.t?AD(x.t.length)+' تسجيل':x.list?AD(x.list.length)+' سورة':'١١٤ سورة'}</small></button>`).join('')}</div>
+<div class="step"><i>١</i>التلاوة <small class="cnt">${AD(r.v.length)}</small></div><div class="vcs">${r.v.map((x,k)=>`<button class="vc${k===ver(sel)?' on':''}" data-ver="${k}">${I(x.live?'live':x.t||x.yt?'wave':'book')}<b>${x.n}</b><small>${x.live?'مباشر':x.yt?'فيديو':x.t?AD(x.t.length)+' تسجيل':x.list?AD(x.list.length)+' سورة':'١١٤ سورة'}</small></button>`).join('')}</div>
 <div class="step"><i>٢</i>${m==='sur'?'السورة':m==='trk'?'التسجيل':'استمع'}</div>${note?`<p class="sub">${note}</p>`:''}${content||`<button class="btn wide" data-x="0">${IC.play.replace('<svg','<svg width="20" height="20"')} شغّل البث المباشر</button>`}`}
 function radioView(){const P=presets(),r=RECS[sel],v=VR(sel),m=kind(v);
-let content=m==='sur'?surahsHtml():m==='trk'?`<div class="list two">${v.t.map((t,i)=>`<button class="item" data-x="${i}"><i>${AD(i+1)}</i><span>${t.n}${t.d?`<small>المدة ${fT(t.d)}</small>`:''}</span><em>${IC.play}</em></button>`).join('')}</div>`:'';
+let content=m==='yt'?`<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${VR(sel).yt}?rel=0" title="${VR(sel).n}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p class="sub">التلاوة بتشتغل من يوتيوب وتحتاج إنترنت.</p>`:m==='sur'?surahsHtml():m==='trk'?`<div class="list two">${v.t.map((t,i)=>`<button class="item" data-x="${i}"><i>${AD(i+1)}</i><span>${t.n}${t.d?`<small>المدة ${fT(t.d)}</small>`:''}</span><em>${IC.play}</em></button>`).join('')}</div>`:'';
 const note=m==='trk'?'التسجيلات من Internet Archive.':m==='sur'&&ver(sel)?'تتبّع الآيات في هذه التلاوة تقريبي.':'';
 return head('live','orange','الراديو','اضغط على أي قارئ أثناء التلاوة وتكمل نفس السورة من نفس المكان.')+stripHtml()+
 `<div class="rgrid"><div class="rside"><div class="radio"><div class="rtop"><span class="lamp" id="lamp"></span><span class="rbrand">سكينة FM</span><span>موجة FM</span></div>
