@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- دولة التلاوة | النسخة 7.4 | غير ظاهرة للمستخدم -->
+<!-- دولة التلاوة | النسخة 7.5 | غير ظاهرة للمستخدم -->
 <html lang="ar" dir="rtl">
-<!-- دولة التلاوة v7.4 -->
+<!-- دولة التلاوة v7.5 -->
 <head>
 <meta charset="utf-8">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%230f5a45'/%3E%3Cpath d='M26.5 8.2A12.8 12.8 0 1 0 26.5 31.8 10 10 0 0 1 26.5 8.2z' fill='%23f2c24f'/%3E%3Cpath d='M19 33v-5.5a5.5 5.5 0 0 1 11 0V33z' fill='%23fff6dc'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
-<meta name="version" content="7.4">
+<meta name="version" content="7.5">
 <title>دولة التلاوة - أذكار ومواقيت وتلاوات وأدعية</title>
 <meta name="claude:search" content="موقع إسلامي هادئ باسم سكينة يضم أذكار الصباح والمساء خطوة بخطوة بعدادات وأصوات إنجاز، مواقيت الصلاة مع العد التنازلي، التاريخ الهجري، وأدعية حسب الحالة مثل الطالب والمريض والحزين والفرحان والمتوتر. تصميم فاخر بالأخضر والذهبي وزخارف هندسية. شبيه بتطبيقات الأذكار.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -476,6 +476,17 @@ body.fsm{overflow:hidden}
 .mbook .mpage.under{position:absolute;top:0;left:0;right:0;z-index:0}
 .mbook #mpage{position:relative;z-index:1;will-change:transform}
 .mv.sel{background:rgba(242,194,79,.35)}
+.mtop{display:flex;align-items:center;gap:8px;margin:10px 0}.mnfo{flex:1;text-align:center;font-weight:700;font-size:.95rem}
+.mb{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:62px;padding:8px 10px;border-radius:14px;border:1px solid var(--bd,#0002);background:var(--card,#fff);font:700 .72rem inherit;color:inherit}
+.mb b{font-size:1.1rem;line-height:1}.mb svg{width:22px;height:22px}.mb.cur,.mb.cur span{color:#c9961a}
+.mbar{position:sticky;bottom:88px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.mbig{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:16px;border:0;background:#0f5a45;color:#fff;font:700 1rem inherit;box-shadow:0 4px 14px #0003}
+.mbig svg{width:22px;height:22px}#mprog{font-size:.75rem;opacity:.7;white-space:nowrap}
+.sh .mf{display:block;margin:10px 0;font-weight:700}.sh .mf select,.sh .mf input{display:block;width:100%;margin-top:6px;padding:12px;font-size:1rem;border-radius:12px}
+.sh .btn.cur{outline:2px solid #c9961a}
+/* راديو مبسّط */
+.dialwin,.mid,.rtop .lamp,.rtop span:last-child{display:none!important}
+.radio{padding:14px}.keys.t2 .key{min-width:60px;min-height:60px}.keys.t2 #pp{min-width:84px;min-height:84px;border-radius:50%}
 </style>
 </head>
 <body>
@@ -1013,18 +1024,13 @@ const strip=t=>t.replace(/[ؐ-ًؚ-ٰٟۖ-ۜ۟-۪ۨ-ۭ]/g,'').replace(/ٱ/g,'ا'
 const MPC=(()=>{try{return JSON.parse(localStorage.getItem('mpc')||'{}')}catch(e){return{}}})();
 const mpcSave=()=>{try{const k=Object.keys(MPC);if(k.length>80)k.slice(0,k.length-80).forEach(x=>delete MPC[x]);localStorage.setItem('mpc',JSON.stringify(MPC))}catch(e){}};
 async function mGet(p){if(MPC[p])return MPC[p];const r=await fetch('https://api.alquran.cloud/v1/page/'+p+'/quran-uthmani');if(!r.ok)throw 0;const j=await r.json();const a=j.data.ayahs.map(x=>[x.number,x.text,x.numberInSurah,x.surah.number,x.surah.name,x.juz]);MPC[p]=a;mpcSave();return a}
-function mushafView(){return sub()+head('book','gold','المصحف','اقرا وانت مرتاح، وفيه أدوات تساعدك.')+`<div class="radio mshf" id="mshf">
-<div class="rtop"><span class="lamp on"></span><span class="rbrand">المصحف</span><span id="mnfo"></span></div>
-<div class="mtools">
-<button class="key" id="m-nx" aria-label="الصفحة التالية">${IC.prev}</button><button class="key" id="m-pv" aria-label="الصفحة السابقة">${IC.next}</button>
-<label class="mf">صفحة<input id="m-pg" type="number" min="1" max="604" value="${MS.p}" inputmode="numeric"></label>
-<label class="mf">سورة<select id="m-su"><option value="">—</option>${MSUR()}</select></label>
-<label class="mf">جزء<select id="m-ju"><option value="">—</option>${Array.from({length:30},(_,i)=>`<option value="${i+1}">${AD(i+1)}</option>`).join('')}</select></label>
-</div>
-<div class="mtools t2"><button class="key" id="m-fm" aria-label="تصغير الخط">أ−</button><button class="key" id="m-fp" aria-label="تكبير الخط">أ+</button><button class="key" id="m-th">${I('moon')}</button><button class="key${MS.tash?' cur':''}" id="m-ts">تشكيل</button><button class="key" id="m-bk" aria-label="علامة">★</button></div></div>
+function mushafView(){return sub()+`<div class="mtop"><button class="mb" id="m-idx">${I('book')}<span>الفهرس</span></button><span id="mnfo" class="mnfo"></span><button class="mb" id="m-st"><b>Aa</b><span>العرض</span></button><button class="mb" id="m-bk" aria-label="علامة">★<span>علامة</span></button></div>
 <div class="mbook" id="mbook"><div class="mpage under th-${MS.th}" id="mpage2"></div><div class="mpage th-${MS.th}" id="mpage"><div class="mld">جاري التحميل…</div></div></div>
-<div class="mfoot"><button class="ghost" id="m-bl">العلامات (${AD(MS.bm.length)})</button><span id="mprog"></span></div>
+<div class="mbar"><button class="mbig" id="m-nx">${IC.prev}<span>الصفحة التالية</span></button><span id="mprog"></span><button class="mbig" id="m-pv"><span>السابقة</span>${IC.next}</button></div>
+<p class="sub" style="text-align:center">اسحب الصفحة أو دوس على الأزرار. دوس على أي آية للتفسير.</p>
 <div class="sheet" id="msheet" hidden></div>`}
+const mIdx=()=>{const s=$('#msheet');s.hidden=false;s.innerHTML=`<div class="sh"><b>الفهرس</b><label class="mf">روح لسورة<select id="m-su"><option value="">اختار سورة</option>${MSUR()}</select></label><label class="mf">روح لجزء<select id="m-ju"><option value="">اختار جزء</option>${Array.from({length:30},(_,i)=>`<option value="${i+1}">الجزء ${AD(i+1)}</option>`).join('')}</select></label><label class="mf">روح لصفحة<input id="m-pg" type="number" min="1" max="604" value="${MS.p}" inputmode="numeric"></label><button class="btn ghosty" id="m-bl">علاماتي (${AD(MS.bm.length)})</button><button class="btn" data-close="1">تمام</button></div>`};
+const mSet=()=>{const s=$('#msheet');s.hidden=false;s.innerHTML=`<div class="sh"><b>شكل الصفحة</b><div class="row2"><button class="btn ghosty" id="m-fm">حجم الخط أصغر</button><button class="btn ghosty" id="m-fp">حجم الخط أكبر</button></div><div class="row2"><button class="btn ghosty" id="m-th">الخلفية: ${MTH[MS.th]}</button><button class="btn ghosty${MS.tash?' cur':''}" id="m-ts">التشكيل: ${MS.tash?'شغّال':'مقفول'}</button></div><button class="btn" data-close="1">تمام</button></div>`};
 function mBuild(a,pn){let h='';
 a.forEach(([n,t,i,s,sn,j])=>{if(i===1){h+=`<div class="msb"><span>${sn.replace(/^سُورَةُ\s*/,'سورة ')}</span></div>`;if(s!==1&&s!==9){h+='<div class="mbs">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>';t=t.split(' ').slice(4).join(' ')}}
 if(!MS.tash)t=strip(t);h+=`<span class="mv${MS.bm.includes(n)?' bm':''}" data-n="${n}" data-s="${s}" data-a="${i}">${t} <span class="ayn">﴿${AD(i)}﴾</span></span> `;});
@@ -1038,10 +1044,10 @@ function mSheet(n,txt,s,a){const sh=$('#msheet');sh.hidden=false;sh.innerHTML=`<
 const mGo=p=>{MS.p=Math.max(1,Math.min(604,+p||1));mRender()};
 const JUZPAGE=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
 document.addEventListener('click',async e=>{const t=e.target;if(cur!=='mushaf')return;const g=s=>t.closest(s);
-if(MDRAG)return;if(g('#m-nx'))return mFlip(1);if(g('#m-pv'))return mFlip(-1);if(g('#m-rt'))return mRender();
+if(MDRAG)return;if(g('#m-idx'))return mIdx();if(g('#m-st'))return mSet();if(g('#m-nx'))return mFlip(1);if(g('#m-pv'))return mFlip(-1);if(g('#m-rt'))return mRender();
 if(g('#m-fp')){MS.fs=Math.min(1.8,Math.round((MS.fs+.1)*10)/10);return mRender()}if(g('#m-fm')){MS.fs=Math.max(.8,Math.round((MS.fs-.1)*10)/10);return mRender()}
-if(g('#m-th')){const k=Object.keys(MTH);MS.th=k[(k.indexOf(MS.th)+1)%k.length];toast('الخلفية: '+MTH[MS.th],'');return mRender()}
-if(g('#m-ts')){MS.tash=!MS.tash;g('#m-ts').classList.toggle('cur',MS.tash);return mRender()}
+if(g('#m-th')){const k=Object.keys(MTH);MS.th=k[(k.indexOf(MS.th)+1)%k.length];mSet();return mRender()}
+if(g('#m-ts')){MS.tash=!MS.tash;mSet();return mRender()}
 if(g('#m-bk')){const a=MPC[MS.p]||[],ids=a.map(x=>x[0]),has=ids.some(x=>MS.bm.includes(x));if(has)MS.bm=MS.bm.filter(x=>!ids.includes(x));else MS.bm.push(ids[0]);msSave();toast(has?'اتشالت العلامة':'اتحطت علامة','صفحة '+AD(MS.p));return mRender()}
 if(g('#m-bl')){const s=$('#msheet');s.hidden=false;s.innerHTML=`<div class="sh"><b>العلامات</b>${MS.bm.length?MS.bm.map(n=>`<button class="item" data-bk="${n}"><span>آية رقم ${AD(n)} من المصحف</span><em>←</em></button>`).join(''):'<p class="sub">لسه ما حطيتش علامات. دوس على ★ في أي صفحة.</p>'}<button class="btn" data-close="1">إغلاق</button></div>`;return}
 const bk=g('[data-bk]');if(bk){try{const r=await fetch('https://api.alquran.cloud/v1/ayah/'+bk.dataset.bk);const j=await r.json();MS.p=j.data.page;$('#msheet').hidden=true;mRender()}catch(x){toast('مش قادر','')}return}
