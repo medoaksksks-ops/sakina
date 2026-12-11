@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- دولة التلاوة | النسخة 8.1 | غير ظاهرة للمستخدم -->
+<!-- دولة التلاوة | النسخة 8.2 | غير ظاهرة للمستخدم -->
 <html lang="ar" dir="rtl">
-<!-- دولة التلاوة v8.1 -->
+<!-- دولة التلاوة v8.2 -->
 <head>
 <meta charset="utf-8">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%230f5a45'/%3E%3Cpath d='M26.5 8.2A12.8 12.8 0 1 0 26.5 31.8 10 10 0 0 1 26.5 8.2z' fill='%23f2c24f'/%3E%3Cpath d='M19 33v-5.5a5.5 5.5 0 0 1 11 0V33z' fill='%23fff6dc'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
-<meta name="version" content="8.1">
+<meta name="version" content="8.2">
 <title>دولة التلاوة - أذكار ومواقيت وتلاوات وأدعية</title>
 <meta name="claude:search" content="موقع إسلامي هادئ باسم سكينة يضم أذكار الصباح والمساء خطوة بخطوة بعدادات وأصوات إنجاز، مواقيت الصلاة مع العد التنازلي، التاريخ الهجري، وأدعية حسب الحالة مثل الطالب والمريض والحزين والفرحان والمتوتر. تصميم فاخر بالأخضر والذهبي وزخارف هندسية. شبيه بتطبيقات الأذكار.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -553,13 +553,29 @@ button.key svg{width:22px;height:22px}button.key.cur{background:#d9b45c33!import
 .feat span{flex:1}.feat b{display:block;font:700 1.2rem var(--kufi);color:var(--leaf)}.feat small{display:block;margin-top:4px;opacity:.8;line-height:1.7;font-size:.85rem}.feat svg{width:38px;height:38px;color:var(--leaf);flex:none}
 .vsearch{display:flex;gap:8px;margin:6px 0 10px}.vsearch .search{margin:0}.vsearch .btn{flex:none;padding:0 18px}
 .vbox,.vtop{margin-top:12px}.vlist{display:flex;flex-direction:column;gap:8px}
-.vc{display:flex;gap:10px;align-items:center;text-align:right;padding:8px;border-radius:14px;border:1px solid var(--line);background:var(--surf)}
+.vcd{display:flex;gap:10px;align-items:center;text-align:right;padding:8px;border-radius:14px;border:1px solid var(--line);background:var(--surf)}
 .vth{position:relative;flex:none;width:128px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--nile)}.vth img{width:100%;height:100%;object-fit:cover}
 .vth em{position:absolute;left:4px;bottom:4px;font-style:normal;font-size:.68rem;padding:1px 6px;border-radius:6px;background:#000b;color:#fff}
 .vt{flex:1;min-width:0}.vt b{display:block;font-size:.88rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.vt small{color:var(--mute);font-size:.75rem}
 .vplay{margin-bottom:10px;border-radius:16px;overflow:hidden;background:#000}.vplay video{width:100%;aspect-ratio:16/9;display:block;background:#000}.vplay .yt{margin:0}
 .vact{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:.8rem;color:#f5ecd2;background:var(--nile)}.vact a{color:var(--leaf)}.vact button{border:0;background:none;color:#f5ecd2;font-weight:700}
-.vc{flex-direction:row!important;width:100%;overflow:hidden!important}.vc .vt{text-align:right}
+.vcd{flex-direction:row!important;width:100%;overflow:hidden!important}.vcd .vt{text-align:right}
+
+/* v8.2: هدوء الحركة وكروت موحّدة */
+.rip{display:none!important}
+.card,.tile,.now,.radio,.hero,.rc,.resume,.item,.pk,.mcard,.feat,.acc,.sc4 button,.tile .deco,.hero .star,.brand svg,.badge svg,.ayc,.story{animation:none!important}
+.card,.tile,.item,.rc,.resume,.mcard,.feat,.sc4 button,.vcd,.pk,.acc{border-radius:16px!important;box-shadow:none!important;transition:background-color .15s,border-color .15s}
+.card{padding:16px;margin-bottom:12px}
+.tile,.item,.btn,.chip,.sc4 button,.feat,.vcd,.rc,.resume,.mb,.mbig,button.key{transform:none!important}
+.tile:active,.item:active,.sc4 button:active,.rc:active,.vcd:active{background:var(--tint)!important}
+.btn:active,.feat:active,.resume:active{opacity:.85}
+.tile,.item,.rc,.resume,.sc4 button{border:1px solid var(--line)!important}
+.tile:hover,.item:hover,.rc:hover{border-color:var(--line)!important;transform:none!important}
+.tiles{gap:10px}.tile{padding:14px;min-height:96px}
+.card.pop{animation:none!important}
+.resume .pic.mini{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--em);color:#fff}.resume .pic.mini svg{width:26px;height:26px}
+.feat.live{background:linear-gradient(135deg,#7a2a1e,#3d140e)}.feat.live svg{color:#ffb4a0}.feat.live b{color:#ffd9cc}
+.item.on{border-color:var(--gold)!important;background:var(--tint)!important}
 </style>
 </head>
 <body>
@@ -938,11 +954,11 @@ function gallery(){return acc('gal','القرّاء',RECS.length,`<input class="
 function reciterPage(r,v,m,content,note){return`<div id="rtop"></div><button class="back" id="rback">${I('book')}<span>كل القرّاء</span></button>
 <div class="now big" id="now" style="${cv(r.c)}">${pic(sel)}<div><small>${(GROUPS.find(g=>g[0]===r.g)||[])[1]||''}</small><b>${r.n}</b><label class="addph">أضف صورة<input type="file" accept="image/*" id="phin" hidden></label>${PH[r.id]?'<button class="addph" id="phx">إزالة الصورة</button>':''}</div><button class="fav${favs.includes(r.id)?' on':''}" id="fav" aria-pressed="${favs.includes(r.id)}" aria-label="إضافة للمفضلة">♥</button></div>
 ${acc('vc','التلاوات',r.v.length,`<div class="vcs">${r.v.map((x,k)=>`<button class="vc${k===ver(sel)?' on':''}" data-ver="${k}">${I(x.live?'live':x.t?'wave':'book')}<b>${x.n}</b><small>${x.live?'مباشر':x.t?AD(x.t.length)+' تسجيل':x.list?AD(x.list.length)+' سورة':'١١٤ سورة'}</small></button>`).join('')}</div>`,I('wave'))}
-${acc('sur',m==='sur'?'السورة':m==='trk'?'التسجيل':'استمع',m==='sur'?(v.list?v.list.length:114):m==='trk'?v.t.length:1,`${note?`<p class="sub">${note}</p>`:''}${content||`<button class="btn wide" data-x="0">${IC.play.replace('<svg','<svg width="20" height="20"')} شغّل البث المباشر</button>`}`,I('book'))}`}
+${acc('sur',m==='sur'?'السورة':m==='trk'?'التسجيل':'استمع',m==='sur'?(v.list?v.list.length:114):m==='trk'?v.t.length:1,`${note?`<p class="sub">${note}</p>`:''}${content||''}`,I('book'))}`}
 function radioView(){const P=presets(),r=RECS[sel],v=VR(sel),m=kind(v);
 let content=m==='yt'?`<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${VR(sel).yt}?rel=0" title="${VR(sel).n}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p class="sub">التلاوة بتشتغل من يوتيوب وتحتاج إنترنت.</p>`:m==='sur'?surahsHtml():m==='trk'?`<div class="list two">${v.t.map((t,i)=>`<button class="item" data-x="${i}"><i>${AD(i+1)}</i><span>${t.n}${t.d?`<small>المدة ${fT(t.d)}</small>`:''}</span><em>${IC.play}</em></button>`).join('')}</div>`:'';
 const note=m==='trk'?'التسجيلات من Internet Archive.':m==='sur'&&ver(sel)?'تتبّع الآيات في هذه التلاوة تقريبي.':'';
-const vch=r.v.length>1?`<div class="vchips" role="tablist">${r.v.map((x,k)=>`<button class="vch${k===ver(sel)?' on':''}" data-ver="${k}">${x.n}</button>`).join('')}</div>`:'';
+const vch=r.v.length>1&&r.id!=='quran-radio'?`<div class="vchips" role="tablist">${r.v.map((x,k)=>`<button class="vch${k===ver(sel)?' on':''}" data-ver="${k}">${x.n}</button>`).join('')}</div>`:'';
 return head('live','orange','الراديو','دوس على أي قارئ وهو شغال، وهيكمّل نفس السورة من نفس المكان.')+stripHtml()+
 `<div class="rgrid"><div class="rside"><div class="radio"><div class="rtop"><span class="lamp" id="lamp"></span><span class="rbrand">دولة التلاوة</span><span>موجة FM</span></div>
 <div class="dialwin"><div class="nums"><span>٨٨</span><span>٩٢</span><span>٩٦</span><span>١٠٠</span><span>١٠٤</span><span>١٠٨</span></div><div class="ticks"></div><div class="marks">${P.map((i,k)=>`<span style="left:${POS(k)}%">${RECS[i].sh}</span>`).join('')}</div><div class="needle" id="needle"></div></div>
@@ -952,7 +968,7 @@ return head('live','orange','الراديو','دوس على أي قارئ وهو
 <div class="keys t2"><button class="key" id="pv" aria-label="السابق">${IC.prev}</button><button class="key" id="pp"></button><button class="key" id="nx" aria-label="التالي">${IC.next}</button><button class="key" id="rep" aria-label="تكرار">${I('rep')}</button></div></div>
 <div class="tools"><button class="ghost" id="sl">${I('moon')}<b>مؤقت النوم</b></button><button class="ghost" id="fsr1">${I('book')}<b>ملء الشاشة</b></button></div></div>
 <div class="rmain"><div class="now big" id="now" style="${cv(r.c)}">${pic(sel)}<div><small>${(GROUPS.find(g=>g[0]===r.g)||[])[1]||''}</small><b>${r.n}</b><label class="addph">أضف صورة<input type="file" accept="image/*" id="phin" hidden></label>${PH[r.id]?'<button class="addph" id="phx">شيل الصورة</button>':''}</div><button class="fav${favs.includes(r.id)?' on':''}" id="fav" aria-pressed="${favs.includes(r.id)}" aria-label="إضافة للمفضلة">♥</button></div>
-${vch}${note?`<p class="sub">${note}</p>`:''}${content||`<button class="btn wide" data-x="0">${IC.play.replace('<svg','<svg width="20" height="20"')} شغّل البث المباشر</button>`}
+${r.id==='quran-radio'?`<div class="hs"><b>الإذاعات المباشرة (${AD(r.v.length)})</b></div><div class="list two">${r.v.map((x,k)=>`<button class="item${k===ver(sel)?' on':''}" data-ver="${k}"><i>${I('live')}</i><span>${x.n}</span><em>${IC.play}</em></button>`).join('')}</div>`:''}${vch}${note?`<p class="sub">${note}</p>`:''}${content||''}
 <details class="acc" id="aycard" data-k="ay"${openSet.has('ay')?' open':''}><summary>${I('book')}<b>تابع الآيات</b><i class="chev"></i></summary><div class="accb"><button class="ghost" id="ayf">${ay.full?'آية آية':'السورة كاملة'}</button><div class="ayb" id="ayb"></div></div></details></div></div>`}
 function select(i){sel=i;store.set('sel',RECS[i].id);warm(i)}
 function redraw(){const y=scrollY;go('radio');document.querySelectorAll('#view>*').forEach(x=>x.style.animation='none');window.scrollTo({top:y,behavior:'instant'})}
@@ -1178,7 +1194,7 @@ const VAPI='https://web-production-fc57f0b5.up.railway.app';
 const vList=j=>Array.isArray(j)?j:(j&&(j.items||j.results||j.videos||j.data))||[];
 const vId=x=>x.id||x.videoId||x.v||((x.url||'').match(/[?&]v=([\w-]{11})/)||[])[1]||'';
 async function vSearch(q){const r=await fetch(VAPI+'/search?q='+encodeURIComponent(q)+'&limit=12');if(!r.ok)throw 0;const j=await r.json();return vList(j).map(x=>({id:vId(x),t:x.title||x.name||'',c:x.channel||x.channelTitle||x.author||x.uploader||'',d:x.duration||x.durationText||x.length||'',th:(typeof x.thumbnail==='string'&&x.thumbnail)||(typeof x.thumb==='string'&&x.thumb)||''})).filter(x=>x.id)}
-const vCard=v=>`<button class="vc" data-vp="${v.id}"><span class="vth"><img loading="lazy" alt="" src="${v.th||VAPI+'/thumb?v='+v.id+'&q=hq'}">${v.d?`<em>${v.d}</em>`:''}</span><span class="vt"><b>${v.t}</b><small>${v.c}</small></span></button>`;
+const vCard=v=>`<button class="vcd" data-vp="${v.id}"><span class="vth"><img loading="lazy" alt="" src="${v.th||VAPI+'/thumb?v='+v.id+'&q=hq'}">${v.d?`<em>${v.d}</em>`:''}</span><span class="vt"><b>${v.t}</b><small>${v.c}</small></span></button>`;
 async function vLoad(box,q,pin){box.innerHTML='<div class="mld">بدوّر على الفيديوهات…</div>';try{let l=await vSearch(q);if(pin)l=[pin,...l.filter(x=>x.id!==pin.id)];if(!l.length)throw 0;box.innerHTML=`<div class="vplay" hidden></div><div class="vlist">${l.map(vCard).join('')}</div>`}catch(e){box.innerHTML='<div class="mld">مش قادر أجيب الفيديوهات دلوقتي. اتأكد من النت وجرّب تاني.</div><button class="btn ghosty" data-vr="1">جرّب تاني</button>'}}
 function vPlay(box,id,tries){const pl=box.querySelector('.vplay');pl.hidden=false;try{au.pause()}catch(e){}
  pl.innerHTML=`<video controls autoplay playsinline preload="metadata" poster="${VAPI}/thumb?v=${id}&q=hq" src="${VAPI}/video?v=${id}&quality="></video><div class="vact"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}">افتح في يوتيوب</a><button data-vx="1">إغلاق</button></div>`;
@@ -1198,10 +1214,17 @@ const SC=[['mushaf','book','المصحف'],['radio','live','الراديو'],['a
 const T=[['morning','sun','gold','أذكار الصباح',null],['evening','moon','night','أذكار المساء',null],['prayer','mosque','green','مواقيت الصلاة','القادمة: '+n.name+' '+f.t+' '+f.p],['sleep','bed','blue','أذكار النوم',null],['tasbeeh','beads','orange','السبحة','عدّاد تسبيح'],['mood','heart','rose','أدعية حسب حالتك','اختار اللي حاسس بيه'],['virtues','star','green','أذكار وفضلها','تسبيح واستغفار']];
 const L=lastInfo();
 return`<div class="sc4">${SC.map(([k,i,t])=>`<button data-go="${k}">${I(i)}<span>${t}</span></button>`).join('')}</div>${L?`<button class="resume" id="resume">${pic(L.r)}<span><small>كمّل من اللي وقفت عنده</small><b>${L.title}</b><small>${RECS[L.r].n}${L.pos?' · '+fT(L.pos):''}</small></span><em>${IC.play}</em></button>`:''}<div class="card daily"><div class="ch"><b>آية أو حديث النهاردة</b></div><p class="ar">${d.t}</p><div class="src">${d.s}</div></div>
-<div class="hs"><b>تلاوات مختارة</b><button data-go="radio">الراديو كله</button></div>${picksRow()}
+${MS.p>1?`<button class="resume" data-go="mushaf"><span class="pic mini">${I('book')}</span><span><small>المصحف</small><b>كمّل من صفحة ${AD(MS.p)}</b></span><em>${IC.play}</em></button>`:''}<button class="feat live" data-live="1"><span><b>بث مباشر الآن</b><small>إذاعة القرآن الكريم وإذاعات تانية على الهواء.</small></span>${I('live')}</button>
 <button class="feat" data-go="stories"><span><b>قصص الأنبياء</b><small>اقرا القصة، اسمع السورة، وشوف فيديوهات كاملة من غير ما تطلع من الموقع.</small></span>${I('book')}</button>${monthCard()}
 <div class="hs"><b>كل الأقسام</b></div><div class="tiles">${T.map(([k,i,c,t,s],x)=>{const p=s===null?prog(k):null;return`<button class="tile" data-go="${k}" style="--i:${x};${cv(c)}">${badge(i,c)}${p?`<span class="pct">${AD(p.p)}٪</span>`:''}<b>${t}</b><small>${p?(p.full?'خلّصتها النهاردة':'خطوات بالترتيب بعدادات'):s}</small>${p?`<div class="pb"><i style="width:${p.p}%"></i></div>`:''}</button>`}).join('')}</div>`}
 
+
+/* بث مباشر: إذاعات mp3quran */
+{const qi=RECS.findIndex(r=>r.id==='quran-radio'),add=l=>{const have=new Set(RECS[qi].v.flatMap(v=>v.live||[]));l.forEach(s=>{if(s&&s.url&&s.name&&!have.has(s.url)){have.add(s.url);RECS[qi].v.push({n:s.name,live:[s.url]})}})};
+let c=null;try{c=JSON.parse(localStorage.getItem('live_c')||'null')}catch(e){}
+if(c&&c.l)add(c.l);
+if(!c||Date.now()-c.t>864e5)fetch('https://www.mp3quran.net/api/v3/radios?language=ar').then(r=>r.json()).then(j=>{const l=(j.radios||j.data||[]).filter(x=>x.url&&/^https:/.test(x.url)).map(x=>({name:x.name,url:x.url})).slice(0,150);if(!l.length)return;try{localStorage.setItem('live_c',JSON.stringify({t:Date.now(),l}))}catch(e){}add(l);if(cur==='radio')redraw()}).catch(()=>{});
+document.addEventListener('click',e=>{if(!e.target.closest('[data-live]'))return;select(qi);vers['quran-radio']=0;store.set('vers2',vers);go('radio');start(qi,0,true)})}
 const VIEWS={home:homeView,morning:()=>adhkarView('morning'),evening:()=>adhkarView('evening'),sleep:()=>adhkarView('sleep'),virtues:()=>adhkarView('virtues'),mood:moodView,tasbeeh:tasbeehView,prayer:prayerView,radio:radioView,more:moreView,qibla:qiblaView,khatma:khatmaView,settings:settingsView,duas:duasView,month:monthView,about:aboutView,mushaf:mushafView,stories:storiesView};
 const NAV=[['home','home','الرئيسية'],['morning','book','الأذكار'],['prayer','mosque','المواقيت'],['radio','live','الراديو'],['more','star','المزيد']];
 let cur='home';
@@ -1210,7 +1233,7 @@ const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const IO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');IO.unobserve(e.target)}}),{rootMargin:'0px 0px -20px 0px'}):null;
 function reveal(){if(!IO||calm())return;document.querySelectorAll('#view .item,#view .card').forEach((e,i)=>{e.classList.add('rv');e.style.setProperty('--d',Math.min(i%8,7)*45+'ms');IO.observe(e)})}
 function confetti(){if(calm())return;const c=['#e5ba57','#35c29d','#d96b86','#4a8fd8'];for(let i=0;i<46;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${(i*37)%100}%;background:${c[i%4]};animation-delay:${(i%12)*.07}s;--x:${(i%9-4)*18}px`;document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}}
-document.addEventListener('pointerdown',e=>{const t=e.target.closest('.tile,.item,.pk,.chip,.btn,.rc,.vc,.su');if(!t||calm())return;const r=t.getBoundingClientRect(),s=document.createElement('i');s.className='rip';s.style.left=e.clientX-r.left+'px';s.style.top=e.clientY-r.top+'px';t.appendChild(s);setTimeout(()=>s.remove(),700)});
+
 function go(v){if(!VIEWS[v])v='home';cur=v;if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
 const group=SETS[v]?'morning':['tasbeeh','qibla','khatma','settings','duas','month','about','mushaf','stories'].includes(v)?'more':v;$('#nav').innerHTML=NAV.map(([k,i,l])=>`<button class="${k===group?'on':''}" data-go="${k==='morning'?'adhkar':k}">${I(i)}${l}</button>`).join('');
 $('#hero').classList.toggle('mini-h',v!=='home');$('#view').innerHTML=VIEWS[v]();$('#view').dataset.v=v;reveal();rui();if(v==='radio'){ayBuild();warm(sel)}if(v==='mushaf')mRender();}
