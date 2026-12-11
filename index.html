@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- دولة التلاوة | النسخة 8.4 | غير ظاهرة للمستخدم -->
+<!-- دولة التلاوة | النسخة 9.0 | غير ظاهرة للمستخدم -->
 <html lang="ar" dir="rtl">
-<!-- دولة التلاوة v8.4 -->
+<!-- دولة التلاوة v9.0 -->
 <head>
 <meta charset="utf-8">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%230f5a45'/%3E%3Cpath d='M26.5 8.4A12.8 12.8 0 1 0 26.5 31.8 10 10 0 0 1 26.5 8.4z' fill='%23f2c24f'/%3E%3Cpath d='M19 33v-5.5a5.5 5.5 0 0 1 11 0V33z' fill='%23fff6dc'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
-<meta name="version" content="8.4">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%230f5a45'/%3E%3Cpath d='M26.5 9.0A12.8 12.8 0 1 0 26.5 31.8 10 10 0 0 1 26.5 9.0z' fill='%23f2c24f'/%3E%3Cpath d='M19 33v-5.5a5.5 5.5 0 0 1 11 0V33z' fill='%23fff6dc'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="version" content="9.0">
 <title>دولة التلاوة - أذكار ومواقيت وتلاوات وأدعية</title>
 <meta name="claude:search" content="موقع إسلامي هادئ باسم سكينة يضم أذكار الصباح والمساء خطوة بخطوة بعدادات وأصوات إنجاز، مواقيت الصلاة مع العد التنازلي، التاريخ الهجري، وأدعية حسب الحالة مثل الطالب والمريض والحزين والفرحان والمتوتر. تصميم فاخر بالأخضر والذهبي وزخارف هندسية. شبيه بتطبيقات الأذكار.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -593,6 +593,53 @@ button.key svg{width:22px;height:22px}button.key.cur{background:#d9b45c33!import
 }
 @media(min-width:1280px){.rgrid{grid-template-columns:460px minmax(0,1fr)}}
 .item.main{width:100%;margin-bottom:10px;padding:14px!important}.item.main small{display:block;color:var(--mute);font-size:.78rem}.item.main b{font-size:1rem}
+/* v9.0: قصص الأنبياء + المشغّل */
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+.pcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:right;padding:16px 14px 14px;border-radius:16px;border:1px solid var(--line);background:var(--surf);border-top:3px solid var(--gold);min-height:104px}
+.pcard b{font:700 1.05rem var(--kufi);color:var(--ink)}.pcard small{color:var(--mute);font-size:.78rem;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcard:hover{border-color:var(--gold)}
+@media(min-width:700px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.pgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.pcard{min-height:124px;padding:20px 18px}}
+.sdet{display:block}.sread{max-width:70ch}.sread .story{font-size:1.02rem;line-height:2.2}.snav{display:flex;justify-content:space-between;gap:10px;margin:22px 0}
+@media(min-width:1000px){.sdet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:start}.svid{position:sticky;top:12px}.svid .hs{margin-top:0}}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.vcard{display:flex;flex-direction:column;gap:6px;text-align:right;border:0;background:none;padding:0;color:inherit}
+.vcard .vth{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,var(--nile2),var(--nile))}
+.vcard .vth img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.vcard:hover .vth img{transform:scale(1.04)}
+.vcard .vpl{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:#000a;color:#fff;display:grid;place-items:center;opacity:0;transition:opacity .2s}.vcard .vpl svg{width:22px;height:22px}.vcard:hover .vpl,.vcard:focus-visible .vpl{opacity:1}
+@media(hover:none){.vcard .vpl{opacity:.9;width:40px;height:40px}}
+.vcard b{font-size:.9rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700}.vcard small{color:var(--mute);font-size:.76rem}
+.vth em{position:absolute;left:6px;bottom:6px;font-style:normal;font-size:.7rem;padding:1px 6px;border-radius:5px;background:#000c;color:#fff}
+.vgrid.sk .vcard .vth{animation:skp 1.2s ease-in-out infinite!important}@keyframes skp{50%{opacity:.5}}
+@media(max-width:560px){.vgrid{grid-template-columns:1fr}}
+/* المشغّل */
+#vpo{position:fixed;inset:0;z-index:300;background:#05100e;color:#f5ecd2;overflow:auto;overscroll-behavior:contain}#vpo[hidden]{display:none}
+.vp-in{max-width:1500px;margin:0 auto;display:flex;flex-direction:column}
+.vp-main{min-width:0}
+.vp-box{position:sticky;top:0;z-index:3;background:#000;aspect-ratio:16/9;width:100%;max-height:78vh;direction:ltr;user-select:none;-webkit-user-select:none}
+.vp-box video,.vp-box iframe{position:absolute;inset:0;width:100%;height:100%;background:#000;border:0}
+.vp-box.fb video{display:none}.vp-box.fb .vp-ctl{display:none}
+.vp-close{position:absolute;top:10px;right:10px;z-index:5;width:38px;height:38px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:1.1rem;transition:opacity .25s}
+.vp-ctl{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 6px;background:linear-gradient(transparent,#000d);transition:opacity .25s;z-index:4}
+.vp-box.idle .vp-ctl,.vp-box.idle .vp-close{opacity:0;pointer-events:none}.vp-box.idle{cursor:none}
+.vp-row{display:flex;align-items:center;gap:2px;flex-wrap:nowrap}.vp-row button{width:38px;height:38px;border:0;background:none;color:#fff;display:grid;place-items:center;border-radius:50%;flex:none}.vp-row button:hover{background:#ffffff26}.vp-row button.on{color:var(--leaf)}
+.vp-sp{flex:1}.vp-time{font:600 .78rem var(--kufi);font-variant-numeric:tabular-nums;margin:0 6px;white-space:nowrap}
+.vp-vol{display:flex;align-items:center}.vp-vol input{width:0;opacity:0;transition:width .2s,opacity .2s;accent-color:var(--leaf)}.vp-vol:hover input,.vp-vol:focus-within input{width:72px;opacity:1}
+.vp-seek{-webkit-appearance:none;appearance:none;width:100%;height:20px;margin:0;background:transparent;cursor:pointer;display:block}
+.vp-seek::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--leaf) var(--p,0%),#ffffff59 var(--p,0%) var(--b,0%),#ffffff26 var(--b,0%))}
+.vp-seek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:var(--leaf);border:0}
+.vp-seek::-moz-range-track{height:4px;background:#ffffff40}.vp-seek::-moz-range-progress{height:4px;background:var(--leaf)}.vp-seek::-moz-range-thumb{width:14px;height:14px;border:0;background:var(--leaf)}
+.vp-menu{position:absolute;right:10px;bottom:64px;min-width:150px;max-height:60%;overflow:auto;padding:8px;border-radius:12px;background:#0b1a17f2;border:1px solid #ffffff22;direction:rtl;display:flex;flex-direction:column;gap:2px;z-index:6}.vp-menu[hidden]{display:none}
+.vp-menu b{font-size:.72rem;color:var(--leaf);padding:6px 8px 2px}.vp-menu button{border:0;background:none;color:#f5ecd2;text-align:right;padding:8px 10px;border-radius:8px;font-size:.85rem}.vp-menu button.on{background:#d9b45c33;color:var(--leaf)}.vp-menu button:hover{background:#ffffff18}
+.vp-spin{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;border:4px solid #ffffff33;border-top-color:var(--leaf);animation:vsp .8s linear infinite!important;pointer-events:none}.vp-spin[hidden]{display:none}@keyframes vsp{to{transform:rotate(360deg)}}
+.vp-flash{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;padding:8px 18px;border-radius:99px;background:#000b;font:700 1rem var(--kufi);opacity:0;pointer-events:none}.vp-flash.on{animation:vfl .7s!important}@keyframes vfl{0%{opacity:1}100%{opacity:0}}
+.vp-info{padding:14px 16px}.vp-info h3{font:700 1.15rem/1.6 var(--kufi)}.vp-info small{color:#c9c2a8}.vp-acts{margin-top:10px}.vp-acts a{color:var(--leaf);font-size:.85rem;text-decoration:underline}
+.vp-side{padding:6px 14px 40px}.vp-side>b{display:block;font:700 1rem var(--kufi);margin:8px 0}
+#vpl{display:flex;flex-direction:column;gap:10px}.vs{display:flex;gap:10px;text-align:right;border:0;background:none;color:inherit;padding:6px;border-radius:12px}.vs.on{background:#d9b45c26}.vs .vth{position:relative;flex:none;width:150px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#12302a}.vs .vth img{width:100%;height:100%;object-fit:cover}.vs b{font-size:.85rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.vs small{color:#b9b29a;font-size:.74rem}
+@media(min-width:1000px){.vp-in{flex-direction:row;gap:24px;padding:20px}.vp-main{flex:1}.vp-box{position:relative;border-radius:14px;overflow:hidden}.vp-side{width:380px;flex:none;padding:0;max-height:calc(100vh - 40px);overflow:auto}}
+@media(max-width:560px){.vp-row button{width:34px;height:34px}.vp-vol{display:none}.vp-time{font-size:.7rem;margin:0 2px}}
+.vp-menu{max-height:70%!important;bottom:56px!important}
 </style>
 </head>
 <body>
@@ -1211,21 +1258,6 @@ const VAPI='https://web-production-fc57f0b5.up.railway.app';
 const vList=j=>Array.isArray(j)?j:(j&&(j.items||j.results||j.videos||j.data))||[];
 const vId=x=>x.id||x.videoId||x.v||((x.url||'').match(/[?&]v=([\w-]{11})/)||[])[1]||'';
 async function vSearch(q){const r=await fetch(VAPI+'/search?q='+encodeURIComponent(q)+'&limit=12');if(!r.ok)throw 0;const j=await r.json();return vList(j).map(x=>({id:vId(x),t:x.title||x.name||'',c:x.channel||x.channelTitle||x.author||x.uploader||'',d:x.duration||x.durationText||x.length||'',th:(typeof x.thumbnail==='string'&&x.thumbnail)||(typeof x.thumb==='string'&&x.thumb)||''})).filter(x=>x.id)}
-const vCard=v=>`<button class="vcd" data-vp="${v.id}"><span class="vth"><img loading="lazy" alt="" src="${v.th||VAPI+'/thumb?v='+v.id+'&q=hq'}">${v.d?`<em>${v.d}</em>`:''}</span><span class="vt"><b>${v.t}</b><small>${v.c}</small></span></button>`;
-async function vLoad(box,q,pin){box.innerHTML='<div class="mld">بدوّر على الفيديوهات…</div>';try{let l=await vSearch(q);if(pin)l=[pin,...l.filter(x=>x.id!==pin.id)];if(!l.length)throw 0;box.innerHTML=`<div class="vplay" hidden></div><div class="vlist">${l.map(vCard).join('')}</div>`}catch(e){box.innerHTML='<div class="mld">مش قادر أجيب الفيديوهات دلوقتي. اتأكد من النت وجرّب تاني.</div><button class="btn ghosty" data-vr="1">جرّب تاني</button>'}}
-function vPlay(box,id,tries){const pl=box.querySelector('.vplay');pl.hidden=false;try{au.pause()}catch(e){}
- pl.innerHTML=`<video controls autoplay playsinline preload="metadata" poster="${VAPI}/thumb?v=${id}&q=hq" src="${VAPI}/video?v=${id}&quality="></video><div class="vact"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}">افتح في يوتيوب</a><button data-vx="1">إغلاق</button></div>`;
- const v=pl.querySelector('video');let n=0;v.addEventListener('error',()=>{if(n++<1){v.load();return}pl.innerHTML=`<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><div class="vact"><span>شغّلناه من يوتيوب مباشرة</span><button data-vx="1">إغلاق</button></div>`});
- pl.scrollIntoView({block:'center',behavior:'smooth'})}
-const vQ=i=>'قصة '+STORIES[i][0].replace(/ عليهم?ا? السلام| ﷺ/g,'')+' كاملة';
-function storiesView(){return sub()+head('book','night','قصص الأنبياء','٢٥ نبيًا ورسولًا، قراءة وفيديو وسماع، كله جوّه الموقع.')+`<div class="vsearch"><input class="search" id="vsq" type="search" placeholder="ابحث عن قصة أو شيخ…" autocomplete="off"><button class="btn" id="vsb">بحث</button></div><div class="vtop" id="vtop"></div>`+STORIES.map(([n,t,ps,ls,loc,sn],i)=>acc('st'+i,n,ps.length,`<p class="sub" style="font-weight:700">${t}</p>${ps.map(p=>`<p class="story">${p}</p>`).join('')}<div class="fz"><b>الدروس:</b><ul class="tips">${ls.map(l=>`<li>${l}</li>`).join('')}</ul></div><div class="src">مواضعها في القرآن: ${loc}</div>${sn?`<button class="btn" data-ps="${sn}">اسمع سورة ${SURAHS[sn-1]}</button>`:''}<div class="vbox" id="vb${i}"><button class="btn ghosty" data-vq="${i}">شغّل فيديوهات قصته</button></div>`,I('book'))).join('')+`<p class="sub" style="text-align:center">القصص ملخّصة من القرآن والصحيح من السنة، والفيديوهات من يوتيوب.</p>`}
-document.addEventListener('click',e=>{const t=e.target;if(cur!=='stories')return;let b;
- if(b=t.closest('[data-vq]')){const i=+b.dataset.vq,bx=b.parentElement;bx.dataset.q=vQ(i);vLoad(bx,vQ(i),STORIES[i][0].startsWith('موسى')?{id:'mdvFQxGEth4',t:'نبيل العوضي: قصة موسى من البداية للنهاية',c:'',d:''}:null);return}
- if(b=t.closest('#vsb')){const q=$('#vsq').value.trim();if(q){const bx=$('#vtop');bx.dataset.q=q;vLoad(bx,q)}return}
- if(b=t.closest('[data-vp]')){const bx=b.closest('.vbox,.vtop');if(bx)vPlay(bx,b.dataset.vp);return}
- if(t.closest('[data-vx]')){const pl=t.closest('.vplay');pl.innerHTML='';pl.hidden=true;return}
- if(b=t.closest('[data-vr]')){const bx=b.parentElement;vLoad(bx,bx.dataset.q||'قصص الأنبياء');return}});
-document.addEventListener('keydown',e=>{if(cur==='stories'&&e.key==='Enter'&&e.target.id==='vsq')$('#vsb').click()});
 function homeView(){const n=nextP(),f=fmt(n.at),d=DAILY[Math.floor(Date.now()/864e5)%DAILY.length];
 const SC=[['mushaf','book','المصحف'],['radio','live','الراديو'],['adhkar','sun','الأذكار'],['stories','moon','القصص']];
 const T=[['morning','sun','gold','أذكار الصباح',null],['evening','moon','night','أذكار المساء',null],['prayer','mosque','green','مواقيت الصلاة','القادمة: '+n.name+' '+f.t+' '+f.p],['sleep','bed','blue','أذكار النوم',null],['tasbeeh','beads','orange','السبحة','عدّاد تسبيح'],['mood','heart','rose','أدعية حسب حالتك','اختار اللي حاسس بيه'],['virtues','star','green','أذكار وفضلها','تسبيح واستغفار']];
@@ -1253,6 +1285,74 @@ function liveListHtml(qs){const r=RECS[sel],all=r.v.map((x,k)=>[x,k]);qs=(qs||''
  return`<button class="item main${ver(sel)===0?' on':''}" data-ver="0"><i>${I('live')}</i><span><b>إذاعة القرآن الكريم من القاهرة</b><small>الإذاعة الأساسية</small></span><em>${IC.play}</em></button>`+grp.map(([t,l],i)=>acc('lv'+i,t,l.length,`<div class="list two">${l.map(([x,k])=>lvItem(x,k)).join('')}</div>`,I('live'))).join('')}
 const liveBox=()=>`<div class="hs"><b>الإذاعات المباشرة</b></div><input class="search" id="lsq" type="search" placeholder="ابحث عن إذاعة أو قارئ…" autocomplete="off"><div id="lvl">${liveListHtml('')}</div>`;
 document.addEventListener('input',e=>{if(e.target.id==='lsq'&&cur==='radio'){const l=$('#lvl');if(l)l.innerHTML=liveListHtml(e.target.value)}});
+/* ---------- v9.0: مشغّل فيديو كامل + قصص الأنبياء كبطاقات ---------- */
+let STI=null,VGL=[];
+const vThumb=v=>v.th||VAPI+'/thumb?v='+v.id+'&q=hq';
+const vcard=(v,i)=>`<button class="vcard" data-pv="${i}"><span class="vth"><img loading="lazy" alt="" src="${vThumb(v)}" onerror="this.remove()"><i class="vpl">${IC.play}</i>${v.d?`<em>${v.d}</em>`:''}</span><b>${v.t}</b><small>${v.c||''}</small></button>`;
+const vgrid=(box,l)=>{VGL=l;box.innerHTML=`<div class="vgrid">${l.map(vcard).join('')}</div>`};
+async function vFill(box,q,pin){if(!box)return;box.innerHTML='<div class="vgrid sk">'+'<span class="vcard"><span class="vth"></span><b>&nbsp;</b></span>'.repeat(4)+'</div>';try{let l=await vSearch(q);if(pin)l=[pin,...l.filter(x=>x.id!==pin.id)];if(!l.length)throw 0;if(!box.isConnected)return;vgrid(box,l)}catch(e){if(box.isConnected)box.innerHTML='<div class="mld">مش قادر أجيب الفيديوهات دلوقتي. اتأكد من النت وجرّب تاني.</div><button class="btn ghosty" data-vr="'+encodeURIComponent(q)+'">جرّب تاني</button>'}}
+const stName=i=>STORIES[i][0].replace(/ عليهم?ا? السلام| ﷺ/g,'');
+const stPin=i=>STORIES[i][0].startsWith('موسى')?{id:'mdvFQxGEth4',t:'نبيل العوضي: قصة موسى من البداية للنهاية',c:'نبيل العوضي',d:''}:null;
+function storiesView(){
+ if(STI===null)return sub()+head('book','night','قصص الأنبياء','٢٥ نبيًا ورسولًا. اختار نبي واقرا قصته أو شوفها فيديو.')+`<div class="vsearch"><input class="search" id="vsq" type="search" placeholder="ابحث في فيديوهات القصص (نبي، شيخ، موضوع)…" autocomplete="off"><button class="btn" id="vsb">بحث</button></div><div id="vtop"></div><div class="pgrid">${STORIES.map(([n,t],i)=>`<button class="pcard" data-sti="${i}"><b>${stName(i)}</b><small>${t}</small></button>`).join('')}</div>`;
+ const i=STI,[n,t,ps,ls,loc,sn]=STORIES[i];setTimeout(()=>vFill($('#vgi'),'قصة '+stName(i)+' كاملة',stPin(i)),0);
+ return`<button class="ghost back" data-stb="1">كل الأنبياء</button><h2 class="t">${n}</h2><p class="sub">${t}</p><div class="sdet"><article class="sread">${ps.map(p=>`<p class="story">${p}</p>`).join('')}<div class="fz"><b>الدروس:</b><ul class="tips">${ls.map(l=>`<li>${l}</li>`).join('')}</ul></div><div class="src">مواضعها في القرآن: ${loc}</div>${sn?`<button class="btn" data-ps="${sn}">اسمع سورة ${SURAHS[sn-1]}</button>`:''}</article><section class="svid"><div class="hs"><b>فيديوهات قصته</b></div><div id="vgi"></div></section></div><div class="snav">${i>0?`<button class="btn ghosty" data-stn="${i-1}">${stName(i-1)}</button>`:'<span></span>'}${i<STORIES.length-1?`<button class="btn ghosty" data-stn="${i+1}">${stName(i+1)}</button>`:'<span></span>'}</div>`}
+document.addEventListener('click',e=>{if(e.target.closest('[data-go="stories"]'))STI=null},true);
+document.addEventListener('click',e=>{const t=e.target;if(cur!=='stories')return;let b;
+ if(b=t.closest('[data-sti]')){STI=+b.dataset.sti;go('stories');scrollTo(0,0);return}
+ if(t.closest('[data-stb]')){STI=null;go('stories');scrollTo(0,0);return}
+ if(b=t.closest('[data-stn]')){STI=+b.dataset.stn;go('stories');scrollTo(0,0);return}
+ if(t.closest('#vsb')){const q=$('#vsq').value.trim();if(q)vFill($('#vtop'),q);return}
+ if(b=t.closest('[data-vr]')){vFill(b.parentElement,decodeURIComponent(b.dataset.vr));return}
+ if(b=t.closest('[data-pv]')){vOpen(VGL,+b.dataset.pv);return}});
+/* ===== المشغّل ===== */
+const VP={i:-1,l:[],q:0,qs:[],cc:null,idle:0};
+const SVG=d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">${d}</svg>`;
+const VI={play:SVG('<path d="M8 5v14l11-7z"/>'),pause:SVG('<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'),b10:SVG('<path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/>'),f10:SVG('<path d="M12 5V2l5 4-5 4V7a5 5 0 1 0 5 5h2a7 7 0 1 1-7-7z"/>'),vol:SVG('<path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/>'),mute:SVG('<path d="M3 9v6h4l5 5V4L7 9zm13 .6L14.6 11l-1.4-1.4L12 10.8l1.4 1.2L12 13.2l1.2 1.2 1.4-1.4 1.4 1.4 1.2-1.2L15.8 12l1.4-1.4z"/>'),cc:SVG('<path d="M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm-8 7H9.5v-.5h-2v3h2V13H11v1a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1zm7 0h-1.5v-.5h-2v3h2V13H18v1a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1z"/>'),set:SVG('<path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L15 3h-4l-.4 3a7 7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 3h4l.4-3a7 7 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/>'),pip:SVG('<path d="M19 7h-8v6h8zm4-4H1v18h22zm-2 16H3V5h18z"/>'),full:SVG('<path d="M5 5h5v2H7v3H5zm9 0h5v5h-2V7h-3zM5 14h2v3h3v2H5zm12 0h2v5h-5v-2h3z"/>'),next:SVG('<path d="M6 18l8.5-6L6 6zM16 6h2v12h-2z"/>'),prev:SVG('<path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/>')};
+const vFmt=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,'0');return(h?h+':'+p(m):m)+':'+p(x)};
+function vBuild(){if($('#vpo'))return;const d=document.createElement('div');d.id='vpo';d.hidden=true;d.innerHTML=`<div class="vp-in"><div class="vp-main"><div class="vp-box" id="vpbox"><video id="vpv" playsinline preload="metadata"></video><div class="vp-spin" id="vpsp" hidden></div><div class="vp-flash" id="vpfl"></div><button class="vp-close" id="vpx" aria-label="إغلاق">✕</button><div class="vp-ctl" id="vpctl"><input class="vp-seek" id="vpseek" type="range" min="0" max="1000" value="0" aria-label="التقدم"><div class="vp-row"><button data-vc="play" aria-label="تشغيل">${VI.play}</button><button data-vc="prev" aria-label="السابق">${VI.prev}</button><button data-vc="next" aria-label="التالي">${VI.next}</button><button data-vc="b10" aria-label="رجوع ١٠ ثواني">${VI.b10}</button><button data-vc="f10" aria-label="تقديم ١٠ ثواني">${VI.f10}</button><span class="vp-vol"><button data-vc="mute" aria-label="الصوت">${VI.vol}</button><input id="vpvol" type="range" min="0" max="100" value="100" aria-label="مستوى الصوت"></span><span class="vp-time" id="vptime">٠:٠٠ / ٠:٠٠</span><span class="vp-sp"></span><button data-vc="cc" aria-label="الترجمة" id="vpcc">${VI.cc}</button><button data-vc="speed" aria-label="السرعة">${VI.set}</button><button data-vc="pip" aria-label="صورة داخل صورة">${VI.pip}</button><button data-vc="full" aria-label="ملء الشاشة">${VI.full}</button></div></div><div class="vp-menu" id="vpm" hidden></div></div><div class="vp-info"><h3 id="vpt"></h3><small id="vpch"></small><div class="vp-acts"><a id="vpyt" target="_blank" rel="noopener">افتح في يوتيوب</a></div></div></div><aside class="vp-side"><b>الفيديوهات</b><div id="vpl"></div></aside></div>`;document.body.appendChild(d);vWire()}
+const VEL=()=>$('#vpv');
+function vWire(){const v=VEL(),box=$('#vpbox'),pr=()=>{$('#vptime').textContent=vFmt(v.currentTime)+' / '+vFmt(v.duration)};
+ let lastSave=0;
+ v.addEventListener('play',()=>{$('[data-vc=play]').innerHTML=VI.pause});v.addEventListener('pause',()=>{$('[data-vc=play]').innerHTML=VI.play;box.classList.remove('idle')});
+ v.addEventListener('waiting',()=>$('#vpsp').hidden=false);v.addEventListener('playing',()=>$('#vpsp').hidden=true);v.addEventListener('canplay',()=>$('#vpsp').hidden=true);
+ v.addEventListener('timeupdate',()=>{if(isFinite(v.duration)&&v.duration){const s=$('#vpseek');if(!VP.drag)s.value=v.currentTime/v.duration*1000;let b=0;try{b=v.buffered.length?v.buffered.end(v.buffered.length-1)/v.duration*100:0}catch(e){}s.style.setProperty('--p',v.currentTime/v.duration*100+'%');s.style.setProperty('--b',b+'%')}pr();const n=Date.now();if(n-lastSave>5000&&VP.l[VP.i]){lastSave=n;const o=store.get('vpos',{});o[VP.l[VP.i].id]=v.currentTime;store.set('vpos',o)}});
+ v.addEventListener('loadedmetadata',()=>{pr();if(VP.seekTo){v.currentTime=VP.seekTo;VP.seekTo=0}});
+ v.addEventListener('ended',()=>{const o=store.get('vpos',{});delete o[VP.l[VP.i].id];store.set('vpos',o);if(VP.i<VP.l.length-1)vLoad(VP.i+1)});
+ let er=0;v.addEventListener('error',()=>{if(er++<1){v.load();return}vFallback()});v.addEventListener('loadstart',()=>{er=0});
+ const sk=$('#vpseek');sk.addEventListener('input',()=>{VP.drag=1;if(v.duration)$('#vptime').textContent=vFmt(sk.value/1000*v.duration)+' / '+vFmt(v.duration)});sk.addEventListener('change',()=>{if(v.duration)v.currentTime=sk.value/1000*v.duration;VP.drag=0});
+ $('#vpvol').addEventListener('input',e=>{v.volume=e.target.value/100;v.muted=v.volume===0});
+ v.addEventListener('volumechange',()=>{$('[data-vc=mute]').innerHTML=v.muted||!v.volume?VI.mute:VI.vol});
+ const wake=()=>{box.classList.remove('idle');clearTimeout(VP.idle);if(!v.paused)VP.idle=setTimeout(()=>{if(!$('#vpm').hidden)return;box.classList.add('idle')},3000)};
+ ['pointermove','pointerdown','keydown'].forEach(ev=>box.addEventListener(ev,wake));v.addEventListener('play',wake);
+ let lt=0;v.addEventListener('click',e=>{const r=v.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,n=Date.now();if(n-lt<320){lt=0;const d=x<.35?-10:x>.65?10:0;if(d){vSeek(d);vFlash(d>0?'+١٠ ث':'−١٠ ث')}else vFs()}else{lt=n;setTimeout(()=>{if(lt===n){lt=0;vToggle()}},330)}});
+ $('#vpx').onclick=vClose;
+ document.addEventListener('keydown',e=>{if($('#vpo').hidden||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='range')return;const k=e.key;
+  if(k==='Escape'){if(document.fullscreenElement)return;vClose()}else if(k===' '||k==='k'){e.preventDefault();vToggle()}else if(k==='ArrowLeft'){e.preventDefault();vSeek(-5)}else if(k==='ArrowRight'){e.preventDefault();vSeek(5)}else if(k==='j')vSeek(-10);else if(k==='l')vSeek(10);else if(k==='f')vFs();else if(k==='m')v.muted=!v.muted;else if(k==='n'&&VP.i<VP.l.length-1)vLoad(VP.i+1);else if(k==='p'&&VP.i>0)vLoad(VP.i-1)});
+ $('#vpo').addEventListener('click',e=>{let b;if(b=e.target.closest('[data-vc]')){const c=b.dataset.vc;if(c==='play')vToggle();else if(c==='b10')vSeek(-10);else if(c==='f10')vSeek(10);else if(c==='next'){if(VP.i<VP.l.length-1)vLoad(VP.i+1)}else if(c==='prev'){if(VP.i>0)vLoad(VP.i-1)}else if(c==='mute')v.muted=!v.muted;else if(c==='full')vFs();else if(c==='pip'){try{document.pictureInPictureElement?document.exitPictureInPicture():v.requestPictureInPicture()}catch(x){toast('مش مدعوم','المتصفح ده مبيدعمش الصورة داخل صورة')}}else if(c==='cc')vCC();else if(c==='speed')vMenu();return}
+  if(b=e.target.closest('[data-vl]')){vLoad(+b.dataset.vl);return}
+  if(b=e.target.closest('[data-vsp]')){v.playbackRate=+b.dataset.vsp;vMenu();return}
+  if(b=e.target.closest('[data-vq]')){vQual(+b.dataset.vq);return}
+  if(!e.target.closest('#vpm,[data-vc=speed]'))$('#vpm').hidden=true})}
+const vToggle=()=>{const v=VEL();v.paused?v.play().catch(()=>{}):v.pause()};
+const vSeek=d=>{const v=VEL();if(v.duration)v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+d))};
+function vFlash(t){const f=$('#vpfl');f.textContent=t;f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
+function vFs(){const b=$('#vpbox'),v=VEL();try{if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else if(b.requestFullscreen)b.requestFullscreen();else if(b.webkitRequestFullscreen)b.webkitRequestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()}catch(e){}}
+function vMenu(){const m=$('#vpm'),v=VEL();if(!m.hidden){m.hidden=true;return}const sp=[.5,.75,1,1.25,1.5,2];m.innerHTML=`<b>السرعة</b>`+sp.map(s=>`<button data-vsp="${s}" class="${v.playbackRate===s?'on':''}">${s===1?'عادية':AD(s)+'×'}</button>`).join('')+`<b>الجودة</b>`+`<button data-vq="0" class="${VP.q===0?'on':''}">تلقائي</button>`+VP.qs.map(h=>`<button data-vq="${h}" class="${VP.q===h?'on':''}">${AD(h)}p</button>`).join('');m.hidden=false}
+function vQual(h){const v=VEL(),t=v.currentTime,pl=!v.paused;VP.q=h;VP.seekTo=t;v.src=`${VAPI}/video?v=${VP.l[VP.i].id}&quality=${h||''}`;v.load();if(pl)v.play().catch(()=>{});$('#vpm').hidden=true}
+async function vCC(){const v=VEL(),id=VP.l[VP.i].id;if(VP.cc){VP.cc.remove();VP.cc=null;$('#vpcc').classList.remove('on');return}
+ try{const r=await fetch(`${VAPI}/captions/file?v=${id}&lang=ar&ext=vtt`);if(!r.ok)throw 0;const tx=await r.text();if(!/WEBVTT/.test(tx))throw 0;const tr=document.createElement('track');tr.kind='subtitles';tr.label='العربية';tr.srclang='ar';tr.src=URL.createObjectURL(new Blob([tx],{type:'text/vtt'}));tr.default=true;v.appendChild(tr);tr.track.mode='showing';VP.cc=tr;$('#vpcc').classList.add('on')}catch(e){toast('مفيش ترجمة','الفيديو ده مفيهوش ترجمة عربي')}}
+function vFallback(){const id=VP.l[VP.i].id,b=$('#vpbox');b.classList.add('fb');let f=b.querySelector('iframe');if(!f){f=document.createElement('iframe');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.appendChild(f)}f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+async function vLoad(i){const l=VP.l,x=l[i];if(!x)return;VP.i=i;const v=VEL(),b=$('#vpbox');b.classList.remove('fb');b.querySelector('iframe')?.remove();if(VP.cc){VP.cc.remove();VP.cc=null;$('#vpcc').classList.remove('on')}
+ $('#vpt').textContent=x.t;$('#vpch').textContent=x.c||'';$('#vpyt').href='https://www.youtube.com/watch?v='+x.id;VP.q=0;VP.qs=[];
+ const o=store.get('vpos',{});VP.seekTo=o[x.id]>5?o[x.id]:0;v.poster=vThumb(x);v.src=`${VAPI}/video?v=${x.id}&quality=`;$('#vpsp').hidden=false;v.load();v.play().catch(()=>{});
+ vSide();
+ fetch(`${VAPI}/video/qualities?v=${x.id}`).then(r=>r.json()).then(j=>{const a=Array.isArray(j)?j:(j.qualities||j.heights||j.formats||j.available||[]);const hs=[...new Set(a.map(q=>parseInt(typeof q==='object'?(q.height||q.quality||q.label):q)).filter(h=>h>=144&&h<=4320))].sort((a,b)=>b-a);if(VP.l[VP.i]===x)VP.qs=hs}).catch(()=>{});
+ if(l.length<5&&!x.rel){x.rel=1;try{const r=await fetch(`${VAPI}/related?v=${x.id}&limit=12`);const j=await r.json();const m=vList(j).map(y=>({id:vId(y),t:y.title||y.name||'',c:y.channel||y.channelTitle||y.author||y.uploader||'',d:y.duration||y.durationText||'',th:(typeof y.thumbnail==='string'&&y.thumbnail)||''})).filter(y=>y.id&&!l.some(z=>z.id===y.id));if(VP.l===l&&m.length){l.push(...m);vSide()}}catch(e){}}}
+function vSide(){$('#vpl').innerHTML=VP.l.map((y,k)=>`<button class="vs${k===VP.i?' on':''}" data-vl="${k}"><span class="vth"><img loading="lazy" alt="" src="${vThumb(y)}" onerror="this.remove()">${y.d?`<em>${y.d}</em>`:''}</span><span><b>${y.t}</b><small>${y.c||''}</small></span></button>`).join('')}
+function vOpen(list,i){if(!list||!list[i])return;vBuild();VP.l=list.map(x=>({...x}));try{au.pause()}catch(e){}$('#vpo').hidden=false;document.documentElement.style.overflow='hidden';vLoad(i)}
+function vClose(){const v=VEL();if(!v)return;const x=VP.l[VP.i];if(x&&v.currentTime>5&&v.duration&&v.currentTime<v.duration-10){const o=store.get('vpos',{});o[x.id]=v.currentTime;store.set('vpos',o)}v.pause();v.removeAttribute('src');v.load();$('#vpbox').querySelector('iframe')?.remove();$('#vpbox').classList.remove('fb');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$('#vpo').hidden=true;document.documentElement.style.overflow=''}
+
 const VIEWS={home:homeView,morning:()=>adhkarView('morning'),evening:()=>adhkarView('evening'),sleep:()=>adhkarView('sleep'),virtues:()=>adhkarView('virtues'),mood:moodView,tasbeeh:tasbeehView,prayer:prayerView,radio:radioView,more:moreView,qibla:qiblaView,khatma:khatmaView,settings:settingsView,duas:duasView,month:monthView,about:aboutView,mushaf:mushafView,stories:storiesView};
 const NAV=[['home','home','الرئيسية'],['morning','book','الأذكار'],['prayer','mosque','المواقيت'],['radio','live','الراديو'],['more','star','المزيد']];
 let cur='home';
