@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<!-- دولة التلاوة | النسخة 7.5 | غير ظاهرة للمستخدم -->
+<!-- دولة التلاوة | النسخة 8.0 | غير ظاهرة للمستخدم -->
 <html lang="ar" dir="rtl">
-<!-- دولة التلاوة v7.5 -->
+<!-- دولة التلاوة v8.0 -->
 <head>
 <meta charset="utf-8">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%230f5a45'/%3E%3Cpath d='M26.5 8.2A12.8 12.8 0 1 0 26.5 31.8 10 10 0 0 1 26.5 8.2z' fill='%23f2c24f'/%3E%3Cpath d='M19 33v-5.5a5.5 5.5 0 0 1 11 0V33z' fill='%23fff6dc'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
-<meta name="version" content="7.5">
+<meta name="version" content="8.0">
 <title>دولة التلاوة - أذكار ومواقيت وتلاوات وأدعية</title>
 <meta name="claude:search" content="موقع إسلامي هادئ باسم سكينة يضم أذكار الصباح والمساء خطوة بخطوة بعدادات وأصوات إنجاز، مواقيت الصلاة مع العد التنازلي، التاريخ الهجري، وأدعية حسب الحالة مثل الطالب والمريض والحزين والفرحان والمتوتر. تصميم فاخر بالأخضر والذهبي وزخارف هندسية. شبيه بتطبيقات الأذكار.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Scheherazade+New:wght@400;700&family=Lateef&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;700&family=Amiri+Quran&family=Cairo:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Scheherazade+New:wght@400;700&family=Lateef&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;700&family=Amiri+Quran&family=Cairo:wght@400;600;700;800&display=swap">
 <style>
 :root{--bg:#f5f0e4;--surf:#fffdf7;--ink:#10302a;--mute:#5a6e67;--em:#0f6a55;--onem:#fff;--gold:#b4852a;--line:#e6dcc2;--ring:#e9e0ca;--tint:#f3ebd5;--shadow:0 14px 30px -18px rgba(15,60,50,.45);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#061a17;--surf:#0c2b26;--ink:#f1ead7;--mute:#9db4ab;--em:#35c29d;--onem:#04201b;--gold:#e5ba57;--line:#1a473e;--ring:#174137;--tint:#123a32;--shadow:0 14px 30px -18px #000;color-scheme:dark}}
@@ -487,6 +487,62 @@ body.fsm{overflow:hidden}
 /* راديو مبسّط */
 .dialwin,.mid,.rtop .lamp,.rtop span:last-child{display:none!important}
 .radio{padding:14px}.keys.t2 .key{min-width:60px;min-height:60px}.keys.t2 #pp{min-width:84px;min-height:84px;border-radius:50%}
+/* ===== v8.0 الطبقة الفاخرة ===== */
+:root{--bg:#eef0e7;--surf:#fbfaf4;--ink:#0b2b26;--mute:#5d6f68;--em:#0f5a45;--gold:#a97a22;--line:#dcdccb;--tint:#e9ecdd;--nile:#0a2823;--nile2:#103a33;--leaf:#d9b45c;--paper:#f8f1dd;--kufi:'Reem Kufi','Cairo',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071a17;--surf:#0d2723;--line:#1d453d;--tint:#123830;--gold:#d9b45c}}
+:root[data-theme="dark"]{--bg:#071a17;--surf:#0d2723;--line:#1d453d;--tint:#123830;--gold:#d9b45c}
+body{background:var(--bg)!important}#pat{opacity:.035}
+/* هدوء الحركة والزخارف */
+.card::before,.badge::after{display:none!important}.badge svg,#nav button.on svg{animation:none!important}
+.badge{border-radius:14px;width:44px;height:44px;background:var(--em)!important;box-shadow:none!important}.badge svg{width:24px;height:24px}
+h2.t,.now b,.rbrand,.msb span,.dates .h{font-family:var(--kufi)!important;font-weight:700}
+h2.t{font-size:1.35rem;margin:14px 0 2px}
+.card,.tile,.item{border-radius:18px!important}
+.hero{border-radius:24px;animation:none}.hero .star,.cloud,.hero .orb{display:none}
+#nav{border-radius:22px;border:1px solid var(--line)}#nav button.on{background:var(--em);transform:none}
+.ghost.back{border:0;background:none;padding:6px 0;color:var(--mute);font-weight:700}
+/* ===== الراديو ===== */
+.rgrid{display:flex!important;flex-direction:column;max-width:560px;margin:0 auto}.rside,.rmain{display:contents!important}
+.rgrid .now{order:1}.rgrid .radio{order:2}.rgrid .tools{order:3}.rgrid .rmain>*:not(.now){order:4}.rgrid .rmain>.vchips,.rgrid .rmain>.sub{order:4}
+.now.big{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:26px 18px 20px;margin:4px 0 0;border-radius:26px 26px 0 0!important;background:linear-gradient(180deg,var(--nile2),var(--nile))!important;box-shadow:none!important;color:#f5ecd2}
+.now.big .pic{width:132px;height:168px;border-radius:66px 66px 14px 14px!important;border:2px solid var(--leaf)!important;outline:1px solid #d9b45c55;outline-offset:5px}
+.now.big .pic img{object-position:center 18%}
+.now.big div{flex:none;width:100%}.now.big small{font-size:.8rem;opacity:.7;margin-top:6px}.now.big b{font-size:1.5rem;line-height:1.5}
+.now.big .addph{font-size:.72rem;opacity:.7;background:none;border:0;color:inherit;text-decoration:underline;padding:2px 6px}
+.now.big .fav{position:absolute;top:14px;left:14px;width:40px;height:40px;border-radius:50%;background:#ffffff14;border:1px solid #ffffff30;color:#f5ecd2;display:grid;place-items:center}.now.big .fav.on{color:#ff8a8a}
+.radio{direction:rtl;margin:0 0 12px!important;padding:6px 18px 22px!important;border-radius:0 0 26px 26px!important;background:linear-gradient(180deg,var(--nile),#081f1b)!important;box-shadow:none!important;color:#f5ecd2;animation:none}
+.rtop{display:none!important}
+.lcd{background:none!important;box-shadow:none!important;color:#f5ecd2!important;text-shadow:none!important;padding:4px 0 0;justify-content:center;text-align:center}
+.lcd b{font:700 1.1rem/1.5 'Amiri Quran',Amiri,serif!important;flex:none}.lcd small{display:none}
+.rseek{margin-top:10px}.rseek span{color:#c9c2a8;font-size:.72rem}
+input.rng::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--leaf) var(--p,0%),#ffffff26 var(--p,0%));box-shadow:none}
+input.rng::-webkit-slider-thumb{width:16px;height:16px;margin-top:-6px;background:var(--leaf);border:0;box-shadow:0 0 0 5px #d9b45c33}
+input.rng::-moz-range-track{height:4px;background:#ffffff26}input.rng::-moz-range-progress{height:4px;background:var(--leaf)}input.rng::-moz-range-thumb{width:16px;height:16px;background:var(--leaf);border:0}
+.keys.t2{display:flex!important;justify-content:center;align-items:center;gap:20px;margin-top:6px}
+button.key{background:none!important;border:1px solid #ffffff26!important;border-radius:50%!important;box-shadow:none!important;color:#f5ecd2!important;width:52px;height:52px;min-width:52px!important;min-height:52px!important;padding:0!important;font-size:0!important;transform:none!important}
+button.key svg{width:22px;height:22px}button.key.cur{background:#d9b45c33!important;border-color:var(--leaf)!important}
+.keys.t2 #pp{width:76px;height:76px;min-width:76px!important;min-height:76px!important;background:var(--leaf)!important;color:var(--nile)!important;border:0!important}.keys.t2 #pp svg{width:30px;height:30px}
+.tools{order:3;margin:0 0 6px}.tools .ghost{border-radius:14px;background:var(--surf);border:1px solid var(--line);font-size:.85rem;padding:10px}
+.rstrip{border-radius:18px;border:1px solid var(--line);margin:0 0 10px}.sc{border-radius:14px}
+.vchips{order:4}
+/* ===== المصحف ===== */
+.mtop{margin:2px 0 10px;gap:6px}.mnfo{font:700 .95rem var(--kufi)}
+.mb{flex-direction:row;gap:6px;min-width:0;padding:9px 12px;border-radius:12px;font-size:.8rem;background:var(--surf)}.mb b{font-size:.95rem}.mb svg{width:18px;height:18px}
+.mbook{margin:0}
+.mbook .mpage{margin:0;border-radius:6px!important;border:0!important;padding:34px 22px 44px!important;min-height:70vh;
+ background:linear-gradient(90deg,#00000010,transparent 7%,transparent 93%,#00000010),var(--pgp)!important;
+ box-shadow:0 0 0 1px #0b2b2633,0 14px 28px -16px #0b2b2699!important}
+.mbook .mpage::before{content:'';position:absolute;inset:12px;border:1.5px solid #a97a22;outline:1px solid #a97a2255;outline-offset:3px;pointer-events:none;border-radius:2px}
+.mtext{font-size:calc(1.42rem*var(--mfs));line-height:2.45;padding:0}
+.msb{margin:6px 0 12px}.msb span{display:block;padding:7px 12px;border:1.5px solid #a97a22;background:#a97a2214;border-radius:3px;font-size:1.15rem;color:inherit}
+.mbs{margin:0 0 10px}
+.mnum{bottom:16px;font:700 .85rem var(--kufi);opacity:.7}
+.th-night{--pgp:#10231f;--pgi:#ece3cd}.th-paper{--pgp:#f8f1dd;--pgi:#231c0e}.th-green{--pgp:#e6efe4;--pgi:#152417}
+.mbar{position:fixed;bottom:calc(86px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(340px,calc(100% - 28px));margin:0;padding:6px;border-radius:99px;background:var(--nile);box-shadow:0 10px 24px -8px #000a;gap:8px;z-index:30}
+.mbig{flex:none;width:48px;min-height:48px;height:48px;border-radius:50%;background:#ffffff14;box-shadow:none;color:#f5ecd2}.mbig span{display:none}
+#mprog{flex:1;text-align:center;color:#f5ecd2;font:700 .82rem var(--kufi);opacity:1}
+.mbook+.mbar+p.sub{margin-top:14px;padding-bottom:70px}
+.mnfo{font-size:.82rem!important;white-space:nowrap;line-height:1.3}.mb span{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1038,7 +1094,7 @@ return `<div class="mtext">${h}</div><div class="mnum">${AD(pn)}</div>`}
 async function mRender(){const box=$('#mpage');if(!box)return;const my=++MLOAD;box.className='mpage th-'+MS.th;box.style.setProperty('--mfs',MS.fs);gx('#m-pg',e=>e.value=MS.p);
 let a;try{a=await mGet(MS.p)}catch(e){if(my===MLOAD)box.innerHTML='<div class="mld">مش قادر أحمّل الصفحة. اتأكد إن النت شغال وجرّب تاني.</div><button class="btn" id="m-rt">جرّب تاني</button>';return}
 if(my!==MLOAD)return;box.innerHTML=mBuild(a,MS.p);box.scrollTop=0;{const sh=$('#msheet'),el=sh&&!sh.hidden&&box.querySelector('.mv[data-n="'+sh.dataset.n+'"]');if(el){el.classList.add('sel');setTimeout(()=>el.scrollIntoView({block:'center'}),50)}}
-const f=a[0];gx('#mnfo',e=>e.textContent='الجزء '+AD(a[0][5])+' · '+a[0][4].replace(/^سُورَةُ\s*/,''));gx('#mprog',e=>e.textContent=AD(Math.round(MS.p/604*100))+'٪ من المصحف');
+const f=a[0];gx('#mnfo',e=>e.textContent='الجزء '+AD(a[0][5])+' · '+a[0][4].replace(/^سُورَةُ\s*/,''));gx('#mprog',e=>e.textContent='صفحة '+AD(MS.p)+' من '+AD(604));
 gx('#m-bk',e=>e.classList.toggle('cur',a.some(x=>MS.bm.includes(x[0]))));msSave();[MS.p+1,MS.p-1].forEach(p=>{if(p>=1&&p<=604&&!MPC[p])mGet(p).catch(()=>{})})}
 function mSheet(n,txt,s,a){const sh=$('#msheet');sh.hidden=false;sh.innerHTML=`<div class="sh"><div class="row2" style="justify-content:space-between"><button class="key" data-ay="${n+1}" aria-label="الآية التالية">${IC.prev}</button><b>آية ${AD(a)} · ${SURAHS[s-1]}</b><button class="key" data-ay="${n-1}" aria-label="الآية السابقة">${IC.next}</button></div><p class="ar" style="font-size:1.2rem">${txt}</p><div class="row2"><button class="btn" data-tf="${n}">التفسير الميسّر</button><button class="btn ghosty" data-cp="${n}">انسخ</button><button class="btn ghosty" data-bkm="${n}">علامة ★</button></div><div class="tf" id="tfo"></div><button class="btn ghosty" data-close="1">إغلاق</button></div>`;sh.dataset.txt=txt;sh.dataset.n=n;document.querySelectorAll('.mv.sel').forEach(x=>x.classList.remove('sel'));const el=document.querySelector('.mv[data-n="'+n+'"]');if(el){el.classList.add('sel');el.scrollIntoView({block:'center',behavior:'smooth'})}}
 const mGo=p=>{MS.p=Math.max(1,Math.min(604,+p||1));mRender()};
