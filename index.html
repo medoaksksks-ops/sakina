@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- دولة التلاوة | النسخة 8.2 | غير ظاهرة للمستخدم -->
+<!-- دولة التلاوة | النسخة 8.3 | غير ظاهرة للمستخدم -->
 <html lang="ar" dir="rtl">
-<!-- دولة التلاوة v8.2 -->
+<!-- دولة التلاوة v8.3 -->
 <head>
 <meta charset="utf-8">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%230f5a45'/%3E%3Cpath d='M26.5 8.2A12.8 12.8 0 1 0 26.5 31.8 10 10 0 0 1 26.5 8.2z' fill='%23f2c24f'/%3E%3Cpath d='M19 33v-5.5a5.5 5.5 0 0 1 11 0V33z' fill='%23fff6dc'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
-<meta name="version" content="8.2">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%230f5a45'/%3E%3Cpath d='M26.5 8.3A12.8 12.8 0 1 0 26.5 31.8 10 10 0 0 1 26.5 8.3z' fill='%23f2c24f'/%3E%3Cpath d='M19 33v-5.5a5.5 5.5 0 0 1 11 0V33z' fill='%23fff6dc'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="version" content="8.3">
 <title>دولة التلاوة - أذكار ومواقيت وتلاوات وأدعية</title>
 <meta name="claude:search" content="موقع إسلامي هادئ باسم سكينة يضم أذكار الصباح والمساء خطوة بخطوة بعدادات وأصوات إنجاز، مواقيت الصلاة مع العد التنازلي، التاريخ الهجري، وأدعية حسب الحالة مثل الطالب والمريض والحزين والفرحان والمتوتر. تصميم فاخر بالأخضر والذهبي وزخارف هندسية. شبيه بتطبيقات الأذكار.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -576,6 +576,22 @@ button.key svg{width:22px;height:22px}button.key.cur{background:#d9b45c33!import
 .resume .pic.mini{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--em);color:#fff}.resume .pic.mini svg{width:26px;height:26px}
 .feat.live{background:linear-gradient(135deg,#7a2a1e,#3d140e)}.feat.live svg{color:#ffb4a0}.feat.live b{color:#ffd9cc}
 .item.on{border-color:var(--gold)!important;background:var(--tint)!important}
+/* v8.3: الراديو على الكمبيوتر */
+@media(min-width:900px){
+ .wrap{max-width:1240px}
+ .rstrip{justify-content:center;flex-wrap:wrap;overflow:visible;border-radius:20px;padding:10px;gap:8px;position:static}
+ .rgrid{display:grid!important;grid-template-columns:minmax(380px,430px) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"now list" "radio list" "tools list" "free list";gap:0 28px;max-width:none!important;margin:0!important;align-items:start}
+ .rgrid .now{grid-area:now;order:0}.rgrid .radio{grid-area:radio;order:0;margin-bottom:0!important}.rgrid .tools{grid-area:tools;order:0;margin-top:12px}
+ .rgrid .rlist{grid-area:list;order:0;min-width:0}
+ .now.big{padding:34px 24px 24px}.now.big .pic{width:170px;height:216px;border-radius:85px 85px 16px 16px!important}.now.big b{font-size:1.8rem}
+ .radio{padding:10px 28px 28px!important}.keys.t2{gap:26px}
+ .rgrid .rlist .list.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rgrid .rlist .hs{margin-top:4px}
+ .rgrid .rlist .sgrid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+ .mbook{max-width:640px;margin-inline:auto}
+ h2.t{font-size:1.6rem}
+}
+@media(min-width:1280px){.rgrid{grid-template-columns:460px minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -968,8 +984,8 @@ return head('live','orange','الراديو','دوس على أي قارئ وهو
 <div class="keys t2"><button class="key" id="pv" aria-label="السابق">${IC.prev}</button><button class="key" id="pp"></button><button class="key" id="nx" aria-label="التالي">${IC.next}</button><button class="key" id="rep" aria-label="تكرار">${I('rep')}</button></div></div>
 <div class="tools"><button class="ghost" id="sl">${I('moon')}<b>مؤقت النوم</b></button><button class="ghost" id="fsr1">${I('book')}<b>ملء الشاشة</b></button></div></div>
 <div class="rmain"><div class="now big" id="now" style="${cv(r.c)}">${pic(sel)}<div><small>${(GROUPS.find(g=>g[0]===r.g)||[])[1]||''}</small><b>${r.n}</b><label class="addph">أضف صورة<input type="file" accept="image/*" id="phin" hidden></label>${PH[r.id]?'<button class="addph" id="phx">شيل الصورة</button>':''}</div><button class="fav${favs.includes(r.id)?' on':''}" id="fav" aria-pressed="${favs.includes(r.id)}" aria-label="إضافة للمفضلة">♥</button></div>
-${r.id==='quran-radio'?`<div class="hs"><b>الإذاعات المباشرة (${AD(r.v.length)})</b></div><div class="list two">${r.v.map((x,k)=>`<button class="item${k===ver(sel)?' on':''}" data-ver="${k}"><i>${I('live')}</i><span>${x.n}</span><em>${IC.play}</em></button>`).join('')}</div>`:''}${vch}${note?`<p class="sub">${note}</p>`:''}${content||''}
-<details class="acc" id="aycard" data-k="ay"${openSet.has('ay')?' open':''}><summary>${I('book')}<b>تابع الآيات</b><i class="chev"></i></summary><div class="accb"><button class="ghost" id="ayf">${ay.full?'آية آية':'السورة كاملة'}</button><div class="ayb" id="ayb"></div></div></details></div></div>`}
+<div class="rlist">${r.id==='quran-radio'?`<div class="hs"><b>الإذاعات المباشرة (${AD(r.v.length)})</b></div><div class="list two">${r.v.map((x,k)=>`<button class="item${k===ver(sel)?' on':''}" data-ver="${k}"><i>${I('live')}</i><span>${x.n}</span><em>${IC.play}</em></button>`).join('')}</div>`:''}${vch}${note?`<p class="sub">${note}</p>`:''}${content||''}
+<details class="acc" id="aycard" data-k="ay"${openSet.has('ay')?' open':''}><summary>${I('book')}<b>تابع الآيات</b><i class="chev"></i></summary><div class="accb"><button class="ghost" id="ayf">${ay.full?'آية آية':'السورة كاملة'}</button><div class="ayb" id="ayb"></div></div></details></div></div></div>`}
 function select(i){sel=i;store.set('sel',RECS[i].id);warm(i)}
 function redraw(){const y=scrollY;go('radio');document.querySelectorAll('#view>*').forEach(x=>x.style.animation='none');window.scrollTo({top:y,behavior:'instant'})}
 const toEl=s=>setTimeout(()=>{const e=$(s);e&&e.scrollIntoView({behavior:'smooth',block:'start'})},60);
