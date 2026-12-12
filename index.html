@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- دولة التلاوة | النسخة 10.0 | غير ظاهرة للمستخدم -->
+<!-- دولة التلاوة | النسخة 10.1 | غير ظاهرة للمستخدم -->
 <html lang="ar" dir="rtl">
-<!-- دولة التلاوة v10.0 -->
+<!-- دولة التلاوة v10.1 -->
 <head>
 <meta charset="utf-8">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%230f5a45'/%3E%3Cpath d='M26.5 10.0A12.8 12.8 0 1 0 26.5 31.8 10 10 0 0 1 26.5 10.0z' fill='%23f2c24f'/%3E%3Cpath d='M19 33v-5.5a5.5 5.5 0 0 1 11 0V33z' fill='%23fff6dc'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
-<meta name="version" content="10.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%230f5a45'/%3E%3Cpath d='M26.5 10.1A12.8 12.8 0 1 0 26.5 31.8 10 10 0 0 1 26.5 10.1z' fill='%23f2c24f'/%3E%3Cpath d='M19 33v-5.5a5.5 5.5 0 0 1 11 0V33z' fill='%23fff6dc'/%3E%3C/svg%3E"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="version" content="10.1">
 <title>دولة التلاوة - أذكار ومواقيت وتلاوات وأدعية</title>
 <meta name="claude:search" content="موقع إسلامي هادئ باسم سكينة يضم أذكار الصباح والمساء خطوة بخطوة بعدادات وأصوات إنجاز، مواقيت الصلاة مع العد التنازلي، التاريخ الهجري، وأدعية حسب الحالة مثل الطالب والمريض والحزين والفرحان والمتوتر. تصميم فاخر بالأخضر والذهبي وزخارف هندسية. شبيه بتطبيقات الأذكار.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -682,6 +682,20 @@ button.key svg{width:22px;height:22px}button.key.cur{background:#d9b45c33!import
 .vzw small{display:block;min-height:1.2em;margin-top:4px;text-align:center;direction:rtl;font-size:.72rem;color:#b9b29a}
 .vzw.f{padding:0 18px;margin:8px 0}
 .mhd span{border:0!important;background:none!important;padding:0!important;display:inline!important;box-shadow:none!important}
+/* v10.1 */
+.vhide{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:#000b;color:#fff;display:grid;place-items:center;font-size:.8rem;opacity:.9;z-index:2}
+@media(hover:hover){.vhide{opacity:0;transition:opacity .15s}.vcard:hover .vhide{opacity:1}}
+.vhide:hover{background:#b3261e}
+.vhr{display:block;width:100%;margin-top:14px;padding:10px;text-align:center;color:var(--mute);font-size:.82rem;border:1px dashed var(--line);border-radius:12px}
+@media(max-width:560px){
+ .vp-row{flex-wrap:wrap;row-gap:0}
+ .vp-row [data-vc=pip],.vp-row [data-vc=b10],.vp-row [data-vc=f10]{display:none}
+ .vp-row button{width:36px;height:36px}.vp-chip{height:30px!important;padding:0 9px;font-size:.72rem;margin-inline:2px}
+ .vp-time{order:5;flex:1 1 100%;text-align:left;margin:0 4px 2px}
+ .vp-sp{flex:1}
+ .vp-ctl{padding-top:20px}
+ .vp-cap{bottom:104px}.vp-box.idle .vp-cap{bottom:16px}
+}
 </style>
 </head>
 <body>
@@ -1286,7 +1300,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ps]');if(!
 const VAPI='https://web-production-fc57f0b5.up.railway.app';
 const vList=j=>Array.isArray(j)?j:(j&&(j.items||j.results||j.videos||j.data))||[];
 const vId=x=>x.id||x.videoId||x.v||((x.url||'').match(/[?&]v=([\w-]{11})/)||[])[1]||'';
-async function vSearch(q){const r=await fetch(VAPI+'/search?q='+encodeURIComponent(q)+'&limit=12');if(!r.ok)throw 0;const j=await r.json();return vList(j).map(x=>({id:vId(x),t:x.title||x.name||'',c:x.channel||x.channelTitle||x.author||x.uploader||'',d:x.duration||x.durationText||x.length||'',th:(typeof x.thumbnail==='string'&&x.thumbnail)||(typeof x.thumb==='string'&&x.thumb)||''})).filter(x=>x.id)}
+async function vSearch(q){const r=await fetch(VAPI+'/search?q='+encodeURIComponent(q)+'&limit=12');if(!r.ok)throw 0;const j=await r.json();return vList(j).map(x=>({id:vId(x),t:x.title||x.name||'',c:x.channel||x.channelTitle||x.author||x.uploader||'',d:vDur(x.duration||x.durationText||x.length||''),th:(typeof x.thumbnail==='string'&&x.thumbnail)||(typeof x.thumb==='string'&&x.thumb)||''})).filter(x=>x.id)}
 function homeView(){const n=nextP(),f=fmt(n.at),d=DAILY[Math.floor(Date.now()/864e5)%DAILY.length];
 const SC=[['mushaf','book','المصحف'],['radio','live','الراديو'],['adhkar','sun','الأذكار'],['stories','moon','القصص']];
 const T=[['morning','sun','gold','أذكار الصباح',null],['evening','moon','night','أذكار المساء',null],['prayer','mosque','green','مواقيت الصلاة','القادمة: '+n.name+' '+f.t+' '+f.p],['sleep','bed','blue','أذكار النوم',null],['tasbeeh','beads','orange','السبحة','عدّاد تسبيح'],['mood','heart','rose','أدعية حسب حالتك','اختار اللي حاسس بيه'],['virtues','star','green','أذكار وفضلها','تسبيح واستغفار']];
@@ -1317,8 +1331,13 @@ document.addEventListener('input',e=>{if(e.target.id==='lsq'&&cur==='radio'){con
 /* ---------- v9.0: مشغّل فيديو كامل + قصص الأنبياء كبطاقات ---------- */
 let STI=null,VGL=[];
 const vThumb=v=>v.th||VAPI+'/thumb?v='+v.id+'&q=hq';
-const vcard=(v,i)=>`<button class="vcard" data-pv="${i}"><span class="vth"><img loading="lazy" alt="" src="${vThumb(v)}" onerror="this.remove()"><i class="vpl">${IC.play}</i>${v.d?`<em>${v.d}</em>`:''}</span><b>${v.t}</b><small>${v.c||''}</small></button>`;
-const vgrid=(box,l)=>{VGL=l;box.innerHTML=`<div class="vgrid">${l.map(vcard).join('')}</div>`};
+const vcard=(v,i)=>`<button class="vcard" data-pv="${i}"><span class="vth"><img loading="lazy" alt="" src="${vThumb(v)}" onerror="this.remove()"><i class="vpl">${IC.play}</i>${v.d?`<em>${v.d}</em>`:''}<span class="vhide" data-vh="${v.id}" role="button" aria-label="إخفاء الفيديو" title="إخفاء">✕</span></span><b>${v.t}</b><small>${v.c||''}</small></button>`;
+const vDur=d=>{if(d==null||d==='')return'';if(typeof d==='number'||/^\d+(\.\d+)?$/.test(String(d)))return+d>0?vFmt(+d):'';return String(d)};
+const vHid=()=>new Set(store.get('vhid',[]));
+const vHidF=l=>{const h=vHid();return l.filter(x=>!h.has(x.id))};
+const vHidN=()=>store.get('vhid',[]).length;
+const vFoot=()=>vHidN()?`<button class="ghost vhr" data-vhr="1">فيه ${AD(vHidN())} فيديو مخفي · إظهارها كلها</button>`:'';
+const vgrid=(box,l)=>{l=vHidF(l);VGL=l;box.innerHTML=`<div class="vgrid">${l.map(vcard).join('')}</div>${vFoot()}`};
 async function vFill(box,q,pin){if(!box)return;box.innerHTML='<div class="vgrid sk">'+'<span class="vcard"><span class="vth"></span><b>&nbsp;</b></span>'.repeat(4)+'</div>';try{let l=await vSearch(q);if(pin)l=[pin,...l.filter(x=>x.id!==pin.id)];if(!l.length)throw 0;if(!box.isConnected)return;vgrid(box,l)}catch(e){if(box.isConnected)box.innerHTML='<div class="mld">مش قادر أجيب الفيديوهات دلوقتي. اتأكد من النت وجرّب تاني.</div><button class="btn ghosty" data-vr="'+encodeURIComponent(q)+'">جرّب تاني</button>'}}
 const stName=i=>STORIES[i][0].replace(/ عليهم?ا? السلام| ﷺ/g,'');
 const stPin=i=>STORIES[i][0].startsWith('موسى')?{id:'mdvFQxGEth4',t:'نبيل العوضي: قصة موسى من البداية للنهاية',c:'نبيل العوضي',d:''}:null;
@@ -1334,6 +1353,10 @@ document.addEventListener('click',e=>{const t=e.target;if(cur!=='stories')return
  if(t.closest('#vsb')){const q=$('#vsq').value.trim();if(q)vFill($('#vtop'),q);return}
  if(b=t.closest('[data-vr]')){vFill(b.parentElement,decodeURIComponent(b.dataset.vr));return}
  if(b=t.closest('[data-pv]')){vOpen(VGL,+b.dataset.pv);return}});
+
+document.addEventListener('click',e=>{const t=e.target;let b;
+ if(b=t.closest('[data-vh]')){e.stopPropagation();e.preventDefault();const id=b.dataset.vh,h=store.get('vhid',[]);if(!h.includes(id)){h.push(id);store.set('vhid',h)}const c=b.closest('.vcard');if(c){c.style.display='none'}toast('اتخبّى الفيديو','تقدر تظهره تاني من تحت القايمة');return}
+ if(t.closest('[data-vhr]')){e.stopPropagation();store.set('vhid',[]);if(cur==='learn')lLoad(true);else if(cur==='stories')go('stories');return}},true);
 /* ===== المشغّل ===== */
 const VP={i:-1,l:[],q:0,qs:[],cc:null,idle:0};
 const SVG=d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">${d}</svg>`;
@@ -1382,7 +1405,7 @@ async function vLoad(i){const l=VP.l,x=l[i];if(!x)return;VP.i=i;const v=VEL(),b=
  const o=store.get('vpos',{});VP.seekTo=o[x.id]>5?o[x.id]:0;v.poster=vThumb(x);v.src=`${VAPI}/video?v=${x.id}&quality=`;$('#vpsp').hidden=false;v.load();v.play().catch(()=>{});
  vSide();
  fetch(`${VAPI}/video/qualities?v=${x.id}`).then(r=>r.json()).then(j=>{const a=Array.isArray(j)?j:(j.qualities||j.heights||j.formats||j.available||[]);const hs=[...new Set(a.map(q=>parseInt(typeof q==='object'?(q.height||q.quality||q.label):q)).filter(h=>h>=144&&h<=4320))].sort((a,b)=>b-a);if(VP.l[VP.i]===x)VP.qs=hs}).catch(()=>{});
- if(l.length<5&&!x.rel){x.rel=1;try{const r=await fetch(`${VAPI}/related?v=${x.id}&limit=12`);const j=await r.json();const m=vList(j).map(y=>({id:vId(y),t:y.title||y.name||'',c:y.channel||y.channelTitle||y.author||y.uploader||'',d:y.duration||y.durationText||'',th:(typeof y.thumbnail==='string'&&y.thumbnail)||''})).filter(y=>y.id&&!l.some(z=>z.id===y.id));if(VP.l===l&&m.length){l.push(...m);vSide()}}catch(e){}}}
+ if(l.length<5&&!x.rel){x.rel=1;try{const r=await fetch(`${VAPI}/related?v=${x.id}&limit=12`);const j=await r.json();const m=vList(j).map(y=>({id:vId(y),t:y.title||y.name||'',c:y.channel||y.channelTitle||y.author||y.uploader||'',d:vDur(y.duration||y.durationText||''),th:(typeof y.thumbnail==='string'&&y.thumbnail)||''})).filter(y=>y.id&&!l.some(z=>z.id===y.id));if(VP.l===l&&m.length){l.push(...m);vSide()}}catch(e){}}}
 function vSide(){$('#vpl').innerHTML=VP.l.map((y,k)=>`<button class="vs${k===VP.i?' on':''}" data-vl="${k}"><span class="vth"><img loading="lazy" alt="" src="${vThumb(y)}" onerror="this.remove()">${y.d?`<em>${y.d}</em>`:''}</span><span><b>${y.t}</b><small>${y.c||''}</small></span></button>`).join('')}
 function vOpen(list,i){if(!list||!list[i])return;vBuild();VP.l=list.map(x=>({...x}));try{au.pause()}catch(e){}$('#vpo').hidden=false;document.documentElement.style.overflow='hidden';vLoad(i)}
 function vClose(){const v=VEL();if(!v)return;const x=VP.l[VP.i];if(x&&v.currentTime>5&&v.duration&&v.currentTime<v.duration-10){const o=store.get('vpos',{});o[x.id]=v.currentTime;store.set('vpos',o)}v.pause();v.removeAttribute('src');v.load();$('#vpbox').querySelector('iframe')?.remove();$('#vpbox').classList.remove('fb');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});$('#vpo').hidden=true;document.documentElement.style.overflow=''}
@@ -1393,10 +1416,10 @@ const LRN=[['خطب ودروس','الشيخ سمير مصطفى',[['خطب ال�
 ['العلم والإيمان','برنامج الدكتور مصطفى محمود الشهير',[['كل الحلقات','العلم والإيمان مصطفى محمود'],['الكون','العلم والإيمان مصطفى محمود الكون'],['الإنسان','العلم والإيمان مصطفى محمود الإنسان'],['الروح','العلم والإيمان مصطفى محمود الروح'],['الموت','العلم والإيمان مصطفى محمود الموت'],['القرآن','العلم والإيمان مصطفى محمود القرآن'],['الطب والجسم','العلم والإيمان مصطفى محمود الطب'],['الإلحاد','العلم والإيمان مصطفى محمود الإلحاد']],''],
 ['ثقافة','معلومات تنفعك في دينك ودنياك',[['سيرة الصحابة','سيرة الصحابة'],['حضارة إسلامية','الحضارة الإسلامية'],['علماء المسلمين','علماء المسلمين'],['أدب وشعر','الأدب والشعر العربي'],['اللغة العربية','اللغة العربية'],['إعجاز علمي','الإعجاز العلمي في القرآن'],['تاريخ مصر','تاريخ مصر الإسلامية']],'']];
 const LS={t:0,c:0,q:'',p:1,l:[],more:true,busy:0};
-async function lSearch(q,p){const r=await fetch(VAPI+'/search?q='+encodeURIComponent(q)+'&limit=12&page='+p);if(!r.ok)throw 0;const j=await r.json();return vList(j).map(x=>({id:vId(x),t:x.title||x.name||'',c:x.channel||x.channelTitle||x.author||x.uploader||'',d:x.duration||x.durationText||x.length||'',th:(typeof x.thumbnail==='string'&&x.thumbnail)||(typeof x.thumb==='string'&&x.thumb)||''})).filter(x=>x.id)}
+async function lSearch(q,p){const r=await fetch(VAPI+'/search?q='+encodeURIComponent(q)+'&limit=12&page='+p);if(!r.ok)throw 0;const j=await r.json();return vList(j).map(x=>({id:vId(x),t:x.title||x.name||'',c:x.channel||x.channelTitle||x.author||x.uploader||'',d:vDur(x.duration||x.durationText||x.length||''),th:(typeof x.thumbnail==='string'&&x.thumbnail)||(typeof x.thumb==='string'&&x.thumb)||''})).filter(x=>x.id)}
 const lQuery=()=>{const T=LRN[LS.t];return LS.q?(LS.t===0?T[3]+LS.q:LS.t===2?'العلم والإيمان '+LS.q:LS.q):T[3]+T[2][LS.c][1]};
 async function lLoad(reset){const box=$('#lvg');if(!box||LS.busy)return;if(reset){LS.p=1;LS.l=[];LS.more=true;box.innerHTML='<div class="vgrid sk">'+'<span class="vcard"><span class="vth"></span><b>&nbsp;</b></span>'.repeat(6)+'</div>'}
- LS.busy=1;$('#lmore')&&($('#lmore').disabled=true);try{const m=await lSearch(lQuery(),LS.p);const have=new Set(LS.l.map(x=>x.id));const n=m.filter(x=>!have.has(x.id));LS.l.push(...n);LS.more=n.length>0;if(!LS.l.length)throw 0;if(!$('#lvg'))return;VGL=LS.l;$('#lvg').innerHTML=`<div class="vgrid">${LS.l.map(vcard).join('')}</div>${LS.more?'<button class="btn ghosty wide" id="lmore">حمّل كمان</button>':''}`}catch(e){if($('#lvg'))$('#lvg').innerHTML='<div class="mld">مش قادر أجيب النتايج دلوقتي. اتأكد من النت وجرّب تاني.</div><button class="btn ghosty" id="lretry">جرّب تاني</button>'}LS.busy=0}
+ LS.busy=1;$('#lmore')&&($('#lmore').disabled=true);try{const m=await lSearch(lQuery(),LS.p);const have=new Set(LS.l.map(x=>x.id));const n=m.filter(x=>!have.has(x.id));LS.l.push(...n);LS.more=n.length>0;if(!LS.l.length)throw 0;if(!$('#lvg'))return;const sh=vHidF(LS.l);VGL=sh;$('#lvg').innerHTML=sh.length?`<div class="vgrid">${sh.map(vcard).join('')}</div>${LS.more?'<button class="btn ghosty wide" id="lmore">حمّل كمان</button>':''}${vFoot()}`:`<div class="mld">كل النتايج دي مخفية.</div>${LS.more?'<button class="btn ghosty wide" id="lmore">حمّل كمان</button>':''}${vFoot()}`}catch(e){if($('#lvg'))$('#lvg').innerHTML='<div class="mld">مش قادر أجيب النتايج دلوقتي. اتأكد من النت وجرّب تاني.</div><button class="btn ghosty" id="lretry">جرّب تاني</button>'}LS.busy=0}
 function learnView(){const T=LRN[LS.t];setTimeout(()=>lLoad(true),0);
  return sub()+head('book','teal','دروس وثقافة','خطب ودروس، بودكاست، ومعلومات مفيدة. الفيديو بيتشغّل جوّه الموقع وتقدر تسمعه صوت بس.')+`<div class="seg-t">${LRN.map((x,i)=>`<button class="${i===LS.t?'on':''}" data-lt="${i}">${x[0]}</button>`).join('')}</div><p class="sub" style="margin:10px 0 6px">${T[1]}</p><div class="vchips">${T[2].map((c,i)=>`<button class="vch${!LS.q&&i===LS.c?' on':''}" data-lc="${i}">${c[0]}</button>`).join('')}</div><div class="vsearch"><input class="search" id="lq" type="search" placeholder="ابحث في ${T[0]}…" value="${LS.q.replace(/"/g,'&quot;')}" autocomplete="off"><button class="btn" id="lsb">بحث</button></div><div id="lvg"></div>`}
 document.addEventListener('click',e=>{if(cur!=='learn')return;const t=e.target;let b;
